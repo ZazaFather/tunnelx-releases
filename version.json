@@ -1,12 +1,12 @@
 {
     "build": 2673,
     "version": "2.6.9",
-    "apkBuild": 2673,
+    "apkBuild": 2674,
     "apkVersion": "2.6.9",
     "setupUrl": "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-Setup.exe",
-    "publishedAt": "2026-12-01T13:35:00Z",
+    "publishedAt": "2026-12-01T15:30:00Z",
     "downloadUrl": "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-Windows-Portable.exe",
     "apkUrl": "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX.apk",
     "dmgUrl": "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-macOS.dmg",
-    "notes": "Обновление v2.6.9 (2673): Android targetSdk 36 + R8 + 16 KB совместимость, Quick Settings Tile, уведомление со скоростью и кнопкой «Отключить», бесшовный handoff Wi-Fi/LTE и 60с watchdog failover, Kill Switch диалог, автообновление APK, кликабельная подпись «Нажмите, чтобы подключиться» на всех платформах и отдельная строка «Версия приложения» / «Обновить» в настройках."
+    "notes": "Обновление v2.6.9 (2674): устранён фриз и откат шторки локаций при первом свайпе на iOS; на Android исправлены растянутый статус-бар, таймер и скорость как на iOS, автоскрытие клавиатуры и скруглённая подсветка кнопок."
 }
