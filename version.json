@@ -1,12 +1,12 @@
 {
     "build": 2673,
     "version": "2.6.9",
-    "apkBuild": 2674,
+    "apkBuild": 2675,
     "apkVersion": "2.6.9",
     "setupUrl": "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-Setup.exe",
-    "publishedAt": "2026-12-01T15:30:00Z",
+    "publishedAt": "2026-12-01T15:52:00Z",
     "downloadUrl": "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-Windows-Portable.exe",
     "apkUrl": "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX.apk",
     "dmgUrl": "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-macOS.dmg",
-    "notes": "Обновление v2.6.9 (2674): устранён фриз и откат шторки локаций при первом свайпе на iOS; на Android исправлены растянутый статус-бар, таймер и скорость как на iOS, автоскрытие клавиатуры и скруглённая подсветка кнопок."
+    "notes": "Обновление v2.6.9 (2675): исправлен вылет на iOS/macOS при входе или привязке Google (ASWebAuthenticationSession presentationAnchor); на Android убрана выплывающая кнопка mini-pill поверх чёлки и оставлена чистая верхняя шапка с логотипом."
 }
