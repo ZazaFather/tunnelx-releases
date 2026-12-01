@@ -1,10 +1,10 @@
 {
-    "build": 2670,
-    "version": "2.6.8",
+    "build": 2672,
+    "version": "2.6.9",
     "setupUrl": "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-Setup.exe",
-    "publishedAt": "2026-11-23T14:11:28Z",
+    "publishedAt": "2026-12-01T12:48:00Z",
     "downloadUrl": "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-Windows-Portable.exe",
     "apkUrl": "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX.apk",
     "dmgUrl": "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-macOS.dmg",
-    "notes": "Обновление v2.6.8 (2670): исправлена загрузка списка устройств в «Управлении аккаунтом» (повтор запроса, резервный кеш и точный текст ошибки), добавлено отображение Apple ID и исправлено определение Google/почты с живым обновлением, адаптирована сетка и перетаскивание окна при растягивании."
+    "notes": "Обновление v2.6.9 (2672): исправлена гонка раздельного туннелирования и пустой список «Только выбранные», корректная обработка устаревшей сессии (HTTP 401/404 User not found) с кнопкой «Войти заново», новый десктопный диалог удаления аккаунта и постоянная кнопка «Обновить» с RU-зеркалом."
 }
