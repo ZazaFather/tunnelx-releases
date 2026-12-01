@@ -1,12 +1,12 @@
 {
-    "build": 2673,
+    "build": 2674,
     "version": "2.6.9",
-    "apkBuild": 2678,
+    "apkBuild": 2679,
     "apkVersion": "2.6.9",
     "setupUrl": "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-Setup.exe",
-    "publishedAt": "2026-12-01T21:57:46Z",
+    "publishedAt": "2026-12-01T22:21:28Z",
     "downloadUrl": "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-Windows-Portable.exe",
     "apkUrl": "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX.apk",
     "dmgUrl": "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-macOS.dmg",
-    "notes": "Обновление v2.6.9 (2678): исправлено бесконечное самообновление Android-клиента (APP_BUILD привязан к BuildConfig.VERSION_CODE, проверка version.json переведена на raw GitHub без кэша, при скачивании показывается номер сборки)."
+    "notes": "Обновление v2.6.9 (Windows 2674 / Android 2679): на Windows и Android включена полная поддержка правил и стратегий балансировщиков Remnawave (leastLoad/leastPing), а на Android добавлены полноценные вторичные балансировщики Xray с burstObservatory failover."
 }
