@@ -1,12 +1,12 @@
 {
-    "build":  2674,
+    "build":  2675,
     "version":  "2.6.9",
-    "apkBuild":  2682,
+    "apkBuild":  2683,
     "apkVersion":  "2.6.9",
     "setupUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-Setup.exe",
-    "publishedAt":  "2026-12-03T12:36:19Z",
+    "publishedAt":  "2026-12-03T15:10:16Z",
     "downloadUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-Windows-Portable.exe",
     "apkUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX.apk",
     "dmgUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-macOS.dmg",
-    "notes":  "Обновление v2.6.9 (Apple 2680 / Android 2682): единая схема подключения по стандарту Happ/Windows — двухэтапная TCP + TLS+SNI проверка релеев, равномерное распределение всех релеев на странах, leastLoad и единый burstObservatory."
+    "notes":  "Обновление v2.6.9 (Apple 2681 / Android 2683 / Windows 2675): подключена телеметрия устройств, пробы релеев, auto-alert zero_traffic и отправка диагностических логов в админ-панель bot.tunnlx.com."
 }
