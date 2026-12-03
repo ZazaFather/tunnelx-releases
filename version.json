@@ -1,12 +1,12 @@
 {
     "build":  2674,
     "version":  "2.6.9",
-    "apkBuild":  2681,
+    "apkBuild":  2682,
     "apkVersion":  "2.6.9",
     "setupUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-Setup.exe",
-    "publishedAt":  "2026-12-03T10:19:43Z",
+    "publishedAt":  "2026-12-03T12:36:19Z",
     "downloadUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-Windows-Portable.exe",
     "apkUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX.apk",
     "dmgUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-macOS.dmg",
-    "notes":  "Обновление v2.6.9 (Apple 2679 / Android 2681): TLS+SNI проверка релеев перед подключением, выбор до 6 уникальных релей-IP, исправленный Dual-SIM интерфейс на iOS и round-robin распределение релеев на Android."
+    "notes":  "Обновление v2.6.9 (Apple 2680 / Android 2682): единая схема подключения по стандарту Happ/Windows — двухэтапная TCP + TLS+SNI проверка релеев, равномерное распределение всех релеев на странах, leastLoad и единый burstObservatory."
 }
