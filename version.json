@@ -1,12 +1,12 @@
 {
-    "build": 2674,
-    "version": "2.6.9",
-    "apkBuild": 2680,
-    "apkVersion": "2.6.9",
-    "setupUrl": "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-Setup.exe",
-    "publishedAt": "2026-12-02T14:44:19Z",
-    "downloadUrl": "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-Windows-Portable.exe",
-    "apkUrl": "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX.apk",
-    "dmgUrl": "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-macOS.dmg",
-    "notes": "Обновление v2.6.9 (Apple 2677 / Android 2680): исправлено переключение сервера без предварительного отключения на iOS (быстрый hot-reload конфига через App Group + корректное ожидание .disconnected) и убрана гонка при переключении сервера на Android."
+    "build":  2674,
+    "version":  "2.6.9",
+    "apkBuild":  2681,
+    "apkVersion":  "2.6.9",
+    "setupUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-Setup.exe",
+    "publishedAt":  "2026-12-03T10:19:43Z",
+    "downloadUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-Windows-Portable.exe",
+    "apkUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX.apk",
+    "dmgUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-macOS.dmg",
+    "notes":  "Обновление v2.6.9 (Apple 2679 / Android 2681): TLS+SNI проверка релеев перед подключением, выбор до 6 уникальных релей-IP, исправленный Dual-SIM интерфейс на iOS и round-robin распределение релеев на Android."
 }
