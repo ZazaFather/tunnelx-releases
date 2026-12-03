@@ -1,12 +1,12 @@
 {
-    "build":  2675,
+    "build":  2676,
     "version":  "2.6.9",
-    "apkBuild":  2683,
+    "apkBuild":  2684,
     "apkVersion":  "2.6.9",
     "setupUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-Setup.exe",
-    "publishedAt":  "2026-12-03T15:10:16Z",
+    "publishedAt":  "2026-12-03T17:24:12Z",
     "downloadUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-Windows-Portable.exe",
     "apkUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX.apk",
     "dmgUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-macOS.dmg",
-    "notes":  "Обновление v2.6.9 (Apple 2681 / Android 2683 / Windows 2675): подключена телеметрия устройств, пробы релеев, auto-alert zero_traffic и отправка диагностических логов в админ-панель bot.tunnlx.com."
+    "notes":  "Обновление v2.6.9 (Apple 2683 / Android 2684 / Windows 2676): push-уведомления на экран блокировки, определение сотового оператора и прямого IP до VPN, а также отключение Live Activity и перенос документов в профиль на iOS."
 }
