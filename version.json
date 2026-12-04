@@ -1,12 +1,12 @@
 {
     "build":  2677,
     "version":  "2.6.9",
-    "apkBuild":  2685,
+    "apkBuild":  2686,
     "apkVersion":  "2.6.9",
     "setupUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-Setup.exe",
-    "publishedAt":  "2026-12-04T08:54:12Z",
+    "publishedAt":  "2026-12-04T16:24:40Z",
     "downloadUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-Windows-Portable.exe",
     "apkUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX.apk",
     "dmgUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-macOS.dmg",
-    "notes":  "Обновление v2.6.9 (Apple 2685 / Android 2685 / Windows 2677): добавлен колокольчик уведомлений (🔔) с 30-дневной историей входящих пушей, а на iOS снижен расход памяти PacketTunnel (фикс вылетов по 50 МБ Jetsam на YouTube Shorts / Dual SIM 5G)."
+    "notes":  "Обновление v2.6.9 (Apple 2685 / Android 2686 / Windows 2677): добавлен колокольчик уведомлений (🔔), на iOS исправлены обрывы PacketTunnel по 50 МБ Jetsam, на Android убрано QUERY_ALL_PACKAGES и добавлена отдельная сборка для Google Play."
 }
