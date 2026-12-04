@@ -1,4 +1,4 @@
-name: Build & Publish TunnelX Android Signed APK
+name: Build & Publish TunnelX Android Signed APK & Play AAB
 
 on:
   workflow_dispatch:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   build-android:
-    name: Build Production Signed TunnelX.apk
+    name: Build Production Direct APK & Google Play AAB
     runs-on: ubuntu-latest
     steps:
       - name: Checkout tunnelx-client source via Deploy Key
@@ -52,31 +52,36 @@ jobs:
             echo "ANDROID_KEYSTORE_PATH=${RUNNER_TEMP}/tunnelx-release.p12" >> "$GITHUB_ENV"
           fi
 
-      - name: Build Signed Release APK
+      - name: Build Signed Direct APK & Google Play AAB
         working-directory: android
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          gradle assembleRelease --no-daemon
-          cp app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/release/TunnelX.apk
+          gradle assembleDirectRelease bundlePlayRelease --no-daemon
+          cp app/build/outputs/apk/direct/release/app-direct-release.apk app/build/outputs/apk/direct/release/TunnelX.apk
+          cp app/build/outputs/bundle/playRelease/app-play-release.aab app/build/outputs/bundle/playRelease/TunnelX-Play.aab
+          "${ANDROID_HOME}/build-tools/36.0.0/apksigner" verify --print-certs app/build/outputs/apk/direct/release/TunnelX.apk
 
       - name: Clean Up Keystore
         if: always()
         run: |
           rm -f "${RUNNER_TEMP}/tunnelx-release.p12"
 
-      - name: Publish Signed TunnelX.apk to Latest Release
+      - name: Publish Signed TunnelX.apk & TunnelX-Play.aab to Latest Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG=$(gh release view --repo ZazaFather/tunnelx-releases --json tagName -q .tagName 2>/dev/null || echo "v2.6.5")
-          gh release upload "${TAG}" android/app/build/outputs/apk/release/TunnelX.apk --repo ZazaFather/tunnelx-releases --clobber
+          gh release upload "${TAG}" android/app/build/outputs/apk/direct/release/TunnelX.apk --repo ZazaFather/tunnelx-releases --clobber
+          gh release upload "${TAG}" android/app/build/outputs/bundle/playRelease/TunnelX-Play.aab --repo ZazaFather/tunnelx-releases --clobber
 
-      - name: Upload TunnelX.apk Artifact
+      - name: Upload Android Release Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: TunnelX-Android-v2.6.5
-          path: android/app/build/outputs/apk/release/TunnelX.apk
+          path: |
+            android/app/build/outputs/apk/direct/release/TunnelX.apk
+            android/app/build/outputs/bundle/playRelease/TunnelX-Play.aab
           retention-days: 30
