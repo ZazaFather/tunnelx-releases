@@ -4,9 +4,9 @@
     "apkBuild":  2687,
     "apkVersion":  "2.6.9",
     "setupUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-Setup.exe",
-    "publishedAt":  "2026-12-06T13:20:54Z",
+    "publishedAt":  "2026-12-06T19:41:35Z",
     "downloadUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-Windows-Portable.exe",
     "apkUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX.apk",
     "dmgUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-macOS.dmg",
-    "notes":  "Обновление v2.6.9 (Apple 2686 / Android 2687 / Windows 2678): все 14 серверов обхода БС добавлены в пул временного VPN для входа через Telegram, добавлена кнопка принудительного включения VPN в 1 тап, исправлено обрезание статуса «Проверяем вход…» с зелёной точкой и сокращён подзаголовок диагностики."
+    "notes":  "Обновление v2.6.9 (Apple 2687 / Android 2687 / Windows 2678): снижен пик памяти iOS PacketTunnel (\u003c30 МБ), добавлены disconnectOnSleep=false, диагностика Jetsam/superceded (reason=11), понятный текст Kill Switch и пул обхода БС для входа через Telegram."
 }
