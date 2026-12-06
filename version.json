@@ -1,12 +1,12 @@
 {
-    "build":  2677,
+    "build":  2678,
     "version":  "2.6.9",
-    "apkBuild":  2686,
+    "apkBuild":  2687,
     "apkVersion":  "2.6.9",
     "setupUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-Setup.exe",
-    "publishedAt":  "2026-12-04T16:24:40Z",
+    "publishedAt":  "2026-12-06T13:20:54Z",
     "downloadUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-Windows-Portable.exe",
     "apkUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX.apk",
     "dmgUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-macOS.dmg",
-    "notes":  "Обновление v2.6.9 (Apple 2685 / Android 2686 / Windows 2677): добавлен колокольчик уведомлений (🔔), на iOS исправлены обрывы PacketTunnel по 50 МБ Jetsam, на Android убрано QUERY_ALL_PACKAGES и добавлена отдельная сборка для Google Play."
+    "notes":  "Обновление v2.6.9 (Apple 2686 / Android 2687 / Windows 2678): все 14 серверов обхода БС добавлены в пул временного VPN для входа через Telegram, добавлена кнопка принудительного включения VPN в 1 тап, исправлено обрезание статуса «Проверяем вход…» с зелёной точкой и сокращён подзаголовок диагностики."
 }
