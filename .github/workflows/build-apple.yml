@@ -7,10 +7,10 @@ on:
         description: 'Skip iOS IPA build (build & notarize macOS DMG only)'
         required: false
         default: '0'
-  push:
-    branches: [ main ]
-    paths:
-      - '.github/workflows/build-apple.yml'
+      whats_new:
+        description: 'TestFlight "What to Test" text (optional, defaults to Russian changelog)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -58,6 +58,16 @@ jobs:
         run: |
           chmod +x ./apple/scripts/build_xcframeworks.sh ./apple/scripts/build_all_apple.sh
           ./apple/scripts/build_all_apple.sh
+
+      - name: Auto-Distribute iOS Build to External TestFlight
+        if: ${{ github.event.inputs.skip_ios != '1' }}
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY_P8: ${{ secrets.ASC_PRIVATE_KEY_P8 }}
+          TF_WHATS_NEW: ${{ github.event.inputs.whats_new || '' }}
+        run: |
+          python3 ./apple/scripts/publish_testflight_external.py
 
       - name: Publish Notarized TunnelX-macOS.dmg to Latest Release
         env:
