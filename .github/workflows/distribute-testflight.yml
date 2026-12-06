@@ -1,0 +1,34 @@
+name: Distribute iOS Build to External TestFlight
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_number:
+        description: 'iOS build number (optional, defaults to TunnelXConstants.swift appBuild)'
+        required: false
+        default: ''
+      whats_new:
+        description: 'TestFlight "What to Test" text (optional)'
+        required: false
+        default: ''
+
+jobs:
+  distribute:
+    name: Publish Build to External TestFlight
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout tunnelx-client source via Deploy Key
+        uses: actions/checkout@v4
+        with:
+          repository: ZazaFather/tunnelx-client
+          ssh-key: ${{ secrets.CLIENT_DEPLOY_KEY }}
+
+      - name: Distribute to External TestFlight
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY_P8: ${{ secrets.ASC_PRIVATE_KEY_P8 }}
+          TF_BUILD_NUMBER: ${{ github.event.inputs.build_number || '' }}
+          TF_WHATS_NEW: ${{ github.event.inputs.whats_new || '' }}
+        run: |
+          python3 ./apple/scripts/publish_testflight_external.py
