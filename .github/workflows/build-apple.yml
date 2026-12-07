@@ -7,6 +7,10 @@ on:
         description: 'Skip iOS IPA build (build & notarize macOS DMG only)'
         required: false
         default: '0'
+      skip_external_testflight:
+        description: 'Skip External (public) TestFlight distribution (internal only)'
+        required: false
+        default: '0'
       whats_new:
         description: 'TestFlight "What to Test" text (optional, defaults to Russian changelog)'
         required: false
@@ -60,7 +64,7 @@ jobs:
           ./apple/scripts/build_all_apple.sh
 
       - name: Auto-Distribute iOS Build to External TestFlight
-        if: ${{ github.event.inputs.skip_ios != '1' }}
+        if: ${{ github.event.inputs.skip_ios != '1' && github.event.inputs.skip_external_testflight != '1' }}
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
