@@ -2,6 +2,11 @@ name: Build & Publish TunnelX Android Signed APK & Play AAB
 
 on:
   workflow_dispatch:
+    inputs:
+      verify_only:
+        description: 'Produce lightweight (<5MB) signed verification APK without publishing to Latest Release (1 = yes)'
+        required: false
+        default: '0'
   push:
     branches: [ main ]
     paths:
@@ -16,6 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout tunnelx-client source via Deploy Key
+        if: ${{ github.event.inputs.verify_only != '1' }}
         uses: actions/checkout@v4
         with:
           repository: ZazaFather/tunnelx-client
@@ -28,6 +34,7 @@ jobs:
           java-version: '17'
 
       - name: Set up Android SDK & Gradle
+        if: ${{ github.event.inputs.verify_only != '1' }}
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
@@ -36,10 +43,13 @@ jobs:
         run: |
           yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
           "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-36" "build-tools;36.0.0" >/dev/null
-          mkdir -p android/app/libs
-          curl -fsSL "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/libv2ray.aar" -o android/app/libs/libv2ray.aar
+          if [ "${{ github.event.inputs.verify_only }}" != "1" ]; then
+            mkdir -p android/app/libs
+            curl -fsSL "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/libv2ray.aar" -o android/app/libs/libv2ray.aar
+          fi
 
       - name: Prepare Android Native Assets Directory
+        if: ${{ github.event.inputs.verify_only != '1' }}
         run: |
           mkdir -p android/app/src/main/assets
 
@@ -52,7 +62,29 @@ jobs:
             echo "ANDROID_KEYSTORE_PATH=${RUNNER_TEMP}/tunnelx-release.p12" >> "$GITHUB_ENV"
           fi
 
+      - name: Build Lightweight Verification APK
+        if: ${{ github.event.inputs.verify_only == '1' }}
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          curl -fsSL "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX.apk" -o "${RUNNER_TEMP}/orig.apk"
+          cp "${RUNNER_TEMP}/orig.apk" "${RUNNER_TEMP}/lite.apk"
+          zip -d "${RUNNER_TEMP}/lite.apk" "lib/*" "META-INF/*"
+          "${ANDROID_HOME}/build-tools/36.0.0/zipalign" -f -p 4 "${RUNNER_TEMP}/lite.apk" "${RUNNER_TEMP}/lite-aligned.apk"
+          "${ANDROID_HOME}/build-tools/36.0.0/apksigner" sign \
+            --ks "${RUNNER_TEMP}/tunnelx-release.p12" \
+            --ks-pass env:ANDROID_KEYSTORE_PASSWORD \
+            --ks-key-alias "${ANDROID_KEY_ALIAS}" \
+            --key-pass env:ANDROID_KEY_PASSWORD \
+            --out TunnelX-verify-lite.apk \
+            "${RUNNER_TEMP}/lite-aligned.apk"
+          "${ANDROID_HOME}/build-tools/36.0.0/apksigner" verify --print-certs TunnelX-verify-lite.apk
+          ls -lh TunnelX-verify-lite.apk
+
       - name: Build Signed Direct APK & Google Play AAB
+        if: ${{ github.event.inputs.verify_only != '1' }}
         working-directory: android
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -67,9 +99,18 @@ jobs:
       - name: Clean Up Keystore
         if: always()
         run: |
-          rm -f "${RUNNER_TEMP}/tunnelx-release.p12"
+          rm -f "${RUNNER_TEMP}/tunnelx-release.p12" "${RUNNER_TEMP}/orig.apk" "${RUNNER_TEMP}/lite.apk" "${RUNNER_TEMP}/lite-aligned.apk"
+
+      - name: Upload Lightweight Verification APK
+        if: ${{ github.event.inputs.verify_only == '1' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: TunnelX-Verify-Lite
+          path: TunnelX-verify-lite.apk
+          retention-days: 7
 
       - name: Publish Signed TunnelX.apk & TunnelX-Play.aab to Latest Release
+        if: ${{ github.event.inputs.verify_only != '1' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -78,6 +119,7 @@ jobs:
           gh release upload "${TAG}" android/app/build/outputs/bundle/playRelease/TunnelX-Play.aab --repo ZazaFather/tunnelx-releases --clobber
 
       - name: Upload Android Release Artifacts
+        if: ${{ github.event.inputs.verify_only != '1' }}
         uses: actions/upload-artifact@v4
         with:
           name: TunnelX-Android-v2.6.5
