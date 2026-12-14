@@ -42,14 +42,46 @@ jobs:
           Invoke-WebRequest -Uri "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/wintun.dll" -OutFile "bin\wintun.dll"
           Get-ChildItem "bin" | Select-Object Name, Length
 
-      - name: Build TunnelX Windows Release Binary
-        working-directory: src-tauri
+      - name: Build TunnelX Windows Release Binary & NSIS Installer
         shell: pwsh
         run: |
+          Push-Location src-tauri
           cargo build --release
-          Copy-Item "target\release\TunnelX.exe" "..\TunnelX.exe" -Force
-          Copy-Item "target\release\TunnelX.exe" "..\TunnelX-Windows-Portable.exe" -Force
-          Copy-Item "target\release\TunnelX.exe" "..\TunnelX-Setup.exe" -Force
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Pop-Location
+
+          Copy-Item "src-tauri\target\release\TunnelX.exe" "TunnelX.exe" -Force
+          Copy-Item "src-tauri\target\release\TunnelX.exe" "TunnelX-Windows-Portable.exe" -Force
+
+          $cargoToml = Get-Content "src-tauri\Cargo.toml" -Raw
+          if ($cargoToml -match '(?m)^version\s*=\s*"([^"]+)"') {
+            $ver = $Matches[1].Trim()
+          } else {
+            $ver = "2.6.11"
+          }
+          $ver4 = "$ver.0"
+
+          $makensis = (Get-Command makensis -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source -First 1)
+          if (-not $makensis -and (Test-Path "C:\Program Files (x86)\NSIS\makensis.exe")) {
+            $makensis = "C:\Program Files (x86)\NSIS\makensis.exe"
+          }
+          if (-not $makensis) {
+            choco install nsis -y
+            $makensis = (Get-Command makensis -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source -First 1)
+            if (-not $makensis -and (Test-Path "C:\Program Files (x86)\NSIS\makensis.exe")) {
+              $makensis = "C:\Program Files (x86)\NSIS\makensis.exe"
+            }
+          }
+          if (-not $makensis) {
+            throw "makensis.exe not found"
+          }
+
+          Write-Output "Building NSIS installer v$ver ($ver4) with $makensis"
+          & $makensis "/DAPP_VERSION=$ver" "/DAPP_VERSION_4=$ver4" "installer.nsi"
+          if ($LASTEXITCODE -ne 0 -or -not (Test-Path "TunnelX-Setup.exe")) {
+            throw "NSIS build failed with exit code $LASTEXITCODE"
+          }
+          Get-Item "TunnelX.exe", "TunnelX-Windows-Portable.exe", "TunnelX-Setup.exe" | Select-Object Name, Length
 
       - name: Publish Windows Binaries to Latest Release
         env:
