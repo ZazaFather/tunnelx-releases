@@ -14,7 +14,7 @@ permissions:
 jobs:
   selftest:
     name: Compile Metal shader, compare uniforms with JS, render test frames
-    runs-on: macos-15
+    runs-on: macos-26-intel
     timeout-minutes: 20
     steps:
       - name: Checkout tunnelx-client source via Deploy Key
