@@ -1,16 +1,16 @@
 {
-    "build": 2688,
-    "version": "2.6.17",
-    "apkBuild": 2695,
-    "apkVersion": "2.6.11",
+    "build": 2689,
+    "version": "2.6.18",
+    "apkBuild": 2696,
+    "apkVersion": "2.6.12",
     "setupUrl": "https://sub.scription.info/_tx_dl/TunnelX-Setup.exe",
-    "publishedAt": "2026-12-16T15:51:52Z",
+    "publishedAt": "2026-12-16T19:48:04Z",
     "downloadUrl": "https://sub.scription.info/_tx_dl/TunnelX-Windows-Portable.exe",
     "apkUrl": "https://sub.scription.info/_tx_dl/TunnelX.apk",
     "dmgUrl": "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-macOS.dmg",
-    "notes": "TunnelX v2.6.17 (2688) / Android v2.6.11 (2695): комплексный аудит безопасности, криптографическая подпись обновлений ECDSA P-256, защита от подмены конфигов Xray, изоляция каталога ядра и усиленная защита локальной авторизации.",
-    "winSha256": "c05d8dd977dff97e024ceecab43d8cc7f7f8d33832229ea7b8ce7731ad30447b",
-    "winSig": "MEUCIDeBRf0PhNo95iJuaPr/Dl/AqoClMxKcqyIW6alp/Y20AiEAvpCpWaXb1rA9uSOj6QOXIDklQv9SZIcGv0280BnRWrM=",
-    "apkSha256": "f5a59b59839c4a9f44906043af30feab16d09067613d04d11c424750d403b275",
-    "apkSig": "MEUCIEb1nk31PZng6j2Ecfi7fNor2zRGtLqd1NnDlfMwT1XOAiEA362J1ACToULvEzvcVVoJdaCsZZvJ6k91DZsuObyG2GM="
+    "notes": "TunnelX v2.6.18 (2689) / Android v2.6.12 (2696): исправлена работа бесплатного режима Telegram при нескольких устройствах и входе по ссылке подписки.",
+    "winSha256": "fdfce41c5847d14d159345dc644aedb0afe003e670b31ae596f9ef6b41c9b385",
+    "winSig": "MEQCIGKsiw0ppnMWIE/p58O82q9r26PEbt4OHaPR+4WdxAdsAiA8Kuzg2nqQ+UoRX8lZQxTuzSMBsYGG6BDXwTPZOUq+1A==",
+    "apkSha256": "21118e790081930d6e36a21a77324b83ebda7b9c5815054756774d7879e3b52c",
+    "apkSig": "MEQCIF1Qxhhg3BDUb8bl4rul2jstfcWPi0XgmxFV5njEJlnOAiALp06U0mMQ5g+hCWvxwdooLK3LHDzrb9NS0/fgbMno1Q=="
 }
