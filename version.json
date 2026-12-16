@@ -1,12 +1,16 @@
 {
-    "build": 2687,
-    "version": "2.6.16",
-    "apkBuild": 2694,
-    "apkVersion": "2.6.10",
+    "build": 2688,
+    "version": "2.6.17",
+    "apkBuild": 2695,
+    "apkVersion": "2.6.11",
     "setupUrl": "https://sub.scription.info/_tx_dl/TunnelX-Setup.exe",
-    "publishedAt": "2026-12-16T13:42:00Z",
+    "publishedAt": "2026-12-16T15:51:52Z",
     "downloadUrl": "https://sub.scription.info/_tx_dl/TunnelX-Windows-Portable.exe",
     "apkUrl": "https://sub.scription.info/_tx_dl/TunnelX.apk",
     "dmgUrl": "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-macOS.dmg",
-    "notes": "Windows v2.6.16 (2687): усилен Kill Switch (IPv6, защита при сворачивании в трей и при переключении серверов), шифрованный DNS и в режиме Прокси, пред-резолв релеев БС без DNS-петель, универсальное раздельное туннелирование для любых приложений по их папке (Discord, Telegram, WhatsApp, Zoom, Roblox и сторонние программы)."
+    "notes": "TunnelX v2.6.17 (2688) / Android v2.6.11 (2695): комплексный аудит безопасности, криптографическая подпись обновлений ECDSA P-256, защита от подмены конфигов Xray, изоляция каталога ядра и усиленная защита локальной авторизации.",
+    "winSha256": "c05d8dd977dff97e024ceecab43d8cc7f7f8d33832229ea7b8ce7731ad30447b",
+    "winSig": "MEUCIDeBRf0PhNo95iJuaPr/Dl/AqoClMxKcqyIW6alp/Y20AiEAvpCpWaXb1rA9uSOj6QOXIDklQv9SZIcGv0280BnRWrM=",
+    "apkSha256": "f5a59b59839c4a9f44906043af30feab16d09067613d04d11c424750d403b275",
+    "apkSig": "MEUCIEb1nk31PZng6j2Ecfi7fNor2zRGtLqd1NnDlfMwT1XOAiEA362J1ACToULvEzvcVVoJdaCsZZvJ6k91DZsuObyG2GM="
 }
