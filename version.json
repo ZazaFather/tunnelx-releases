@@ -1,12 +1,12 @@
 {
-    "build":  2685,
-    "version":  "2.6.14",
-    "apkBuild":  2694,
-    "apkVersion":  "2.6.10",
-    "setupUrl":  "https://sub.scription.info/_tx_dl/TunnelX-Setup.exe",
-    "publishedAt":  "2026-12-14T14:35:12Z",
-    "downloadUrl":  "https://sub.scription.info/_tx_dl/TunnelX-Windows-Portable.exe",
-    "apkUrl":  "https://sub.scription.info/_tx_dl/TunnelX.apk",
-    "dmgUrl":  "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-macOS.dmg",
-    "notes":  "Windows v2.6.14 (2685) и Android v2.6.10 (2694): скользящее продление JWT на 365 дней (X-Refreshed-Token), защита от работы VPN без авторизации, RU-зеркала API и загрузок, 3D-туннель на всю высоту окна Windows за шторкой локаций."
+    "build": 2686,
+    "version": "2.6.15",
+    "apkBuild": 2694,
+    "apkVersion": "2.6.10",
+    "setupUrl": "https://sub.scription.info/_tx_dl/TunnelX-Setup.exe",
+    "publishedAt": "2026-12-16T12:38:00Z",
+    "downloadUrl": "https://sub.scription.info/_tx_dl/TunnelX-Windows-Portable.exe",
+    "apkUrl": "https://sub.scription.info/_tx_dl/TunnelX.apk",
+    "dmgUrl": "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-macOS.dmg",
+    "notes": "Windows v2.6.15 (2686): исправлена работа Discord и голосовых каналов в режиме TUN и в раздельном туннелировании («Только выбранные приложения»), закрыта утечка DNS мимо туннеля в режиме TUN, устранён конфликт порта при быстром переключении TUN ↔ Прокси."
 }
