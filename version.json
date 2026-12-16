@@ -1,12 +1,12 @@
 {
-    "build": 2686,
-    "version": "2.6.15",
+    "build": 2687,
+    "version": "2.6.16",
     "apkBuild": 2694,
     "apkVersion": "2.6.10",
     "setupUrl": "https://sub.scription.info/_tx_dl/TunnelX-Setup.exe",
-    "publishedAt": "2026-12-16T12:38:00Z",
+    "publishedAt": "2026-12-16T13:42:00Z",
     "downloadUrl": "https://sub.scription.info/_tx_dl/TunnelX-Windows-Portable.exe",
     "apkUrl": "https://sub.scription.info/_tx_dl/TunnelX.apk",
     "dmgUrl": "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/TunnelX-macOS.dmg",
-    "notes": "Windows v2.6.15 (2686): исправлена работа Discord и голосовых каналов в режиме TUN и в раздельном туннелировании («Только выбранные приложения»), закрыта утечка DNS мимо туннеля в режиме TUN, устранён конфликт порта при быстром переключении TUN ↔ Прокси."
+    "notes": "Windows v2.6.16 (2687): усилен Kill Switch (IPv6, защита при сворачивании в трей и при переключении серверов), шифрованный DNS и в режиме Прокси, пред-резолв релеев БС без DNS-петель, универсальное раздельное туннелирование для любых приложений по их папке (Discord, Telegram, WhatsApp, Zoom, Roblox и сторонние программы)."
 }
