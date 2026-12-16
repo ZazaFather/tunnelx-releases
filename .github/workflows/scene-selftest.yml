@@ -24,12 +24,19 @@ jobs:
           ref: ${{ github.event.inputs.ref }}
           ssh-key: ${{ secrets.CLIENT_DEPLOY_KEY }}
 
-      - name: Typecheck iOS app sources (iphoneos SDK)
+      - name: Typecheck iOS app sources & compile xray-tun-helper
         run: |
           xcodebuild -version
           xcrun -sdk iphoneos swiftc -typecheck -target arm64-apple-ios16.0 \
-            apple/Shared/*.swift apple/TunnelXApp/*.swift apple/TunnelXApp/Scene/*.swift 2>&1 | tee typecheck.txt
+            apple/Shared/*.swift \
+            apple/TunnelXLiveActivityShared/*.swift \
+            apple/TunnelXApp/TunnelXApp.swift \
+            apple/TunnelXApp/TunnelXVPNController.swift \
+            apple/TunnelXApp/Scene/*.swift \
+            apple/TunnelXApp/SharedUI/*.swift \
+            apple/TunnelXApp/NativeIOS/*.swift 2>&1 | tee typecheck.txt
           test ${PIPESTATUS[0]} -eq 0
+          clang -Wall -Werror -O2 -arch arm64 -arch x86_64 -framework Security -framework CoreFoundation apple/scripts/xray-tun-helper.c -o /tmp/xray-tun-helper
 
       - name: Build and run scene self-test (macOS, Metal)
         run: |

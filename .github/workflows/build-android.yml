@@ -40,12 +40,15 @@ jobs:
           gradle-version: '8.9'
 
       - name: Ensure Android SDK Platform 36 & libv2ray.aar
+        env:
+          VERIFY_ONLY: ${{ github.event.inputs.verify_only }}
         run: |
           yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
           "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-36" "build-tools;36.0.0" >/dev/null
-          if [ "${{ github.event.inputs.verify_only }}" != "1" ]; then
+          if [ "${VERIFY_ONLY:-0}" != "1" ]; then
             mkdir -p android/app/libs
             curl -fsSL "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/libv2ray.aar" -o android/app/libs/libv2ray.aar
+            echo "2efdf731b1ed624eb1cb0d5a4d0aa95c0672e89f9702226d1ba2dc90308630b6  android/app/libs/libv2ray.aar" | sha256sum -c -
           fi
 
       - name: Prepare Android Native Assets Directory
@@ -109,14 +112,13 @@ jobs:
           path: TunnelX-verify-lite.apk
           retention-days: 7
 
-      - name: Publish Signed TunnelX.apk & TunnelX-Play.aab to Latest Release
+      - name: Publish Signed TunnelX.apk to Latest Release
         if: ${{ github.event.inputs.verify_only != '1' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG=$(gh release view --repo ZazaFather/tunnelx-releases --json tagName -q .tagName 2>/dev/null || echo "v2.6.5")
           gh release upload "${TAG}" android/app/build/outputs/apk/direct/release/TunnelX.apk --repo ZazaFather/tunnelx-releases --clobber
-          gh release upload "${TAG}" android/app/build/outputs/bundle/playRelease/TunnelX-Play.aab --repo ZazaFather/tunnelx-releases --clobber
 
       - name: Upload Android Release Artifacts
         if: ${{ github.event.inputs.verify_only != '1' }}
@@ -125,5 +127,4 @@ jobs:
           name: TunnelX-Android-v2.6.5
           path: |
             android/app/build/outputs/apk/direct/release/TunnelX.apk
-            android/app/build/outputs/bundle/playRelease/TunnelX-Play.aab
           retention-days: 30

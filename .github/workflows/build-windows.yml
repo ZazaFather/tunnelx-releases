@@ -38,8 +38,16 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path "bin" | Out-Null
           Invoke-WebRequest -Uri "https://github.com/XTLS/Xray-core/releases/download/v26.3.27/Xray-windows-64.zip" -OutFile "$env:RUNNER_TEMP\xray.zip"
+          $xrayZipSha = (Get-FileHash "$env:RUNNER_TEMP\xray.zip" -Algorithm SHA256).Hash.ToLower()
+          if ($xrayZipSha -ne "d004c39288ce9ada487c6f398c7c545f7d749e44bdfdd59dbc9f865afba4e1ad") {
+            throw "Unexpected Xray-windows-64.zip SHA-256: $xrayZipSha"
+          }
           Expand-Archive -Path "$env:RUNNER_TEMP\xray.zip" -DestinationPath "bin" -Force
           Invoke-WebRequest -Uri "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/wintun.dll" -OutFile "bin\wintun.dll"
+          $wintunSha = (Get-FileHash "bin\wintun.dll" -Algorithm SHA256).Hash.ToLower()
+          if ($wintunSha -ne "e5da8447dc2c320edc0fc52fa01885c103de8c118481f683643cacc3220dafce") {
+            throw "Unexpected wintun.dll SHA-256: $wintunSha"
+          }
           Get-ChildItem "bin" | Select-Object Name, Length
 
       - name: Build TunnelX Windows Release Binary & NSIS Installer

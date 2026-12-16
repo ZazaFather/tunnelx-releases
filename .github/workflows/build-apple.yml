@@ -85,7 +85,6 @@ jobs:
         with:
           name: TunnelX-Apple-v2.6.5
           path: |
-            artifacts-apple/TunnelX-iOS.ipa
             artifacts-apple/TunnelX-macOS.dmg
           if-no-files-found: warn
           retention-days: 30
