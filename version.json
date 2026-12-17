@@ -1,16 +1,16 @@
 {
-    "build": 2690,
-    "version": "2.6.19",
+    "build": 2691,
+    "version": "2.6.20",
     "apkBuild": 2697,
     "apkVersion": "2.6.13",
     "setupUrl": "https://sub.scription.info/_tx_dl/TunnelX-Setup.exe",
-    "publishedAt": "2026-12-16T22:42:53Z",
+    "publishedAt": "2026-12-17T00:36:09Z",
     "downloadUrl": "https://sub.scription.info/_tx_dl/TunnelX-Windows-Portable.exe",
     "apkUrl": "https://sub.scription.info/_tx_dl/TunnelX.apk",
     "dmgUrl": "https://sub.scription.info/_tx_dl/TunnelX-macOS.dmg",
-    "notes": "TunnelX v2.6.19 (2690) / Android v2.6.13 (2697): вход по ссылке подписки с полным управлением аккаунтом и устройствами, поддержка happ://crypt и работа через whitelist CDN.",
-    "winSha256": "fdc22ad5280f5ae64577942da3e10c20a1b45ce18128c2ac689af908c4b43474",
-    "winSig": "MEUCIQCaqMrwgCb0mNPVHLjT5docedjVCHH9J0VMj1P2kkSpvQIgeNc17Ie3zwaVl3O0VSpel6w/khs/SWtqPtm6i3GXt8A=",
+    "notes": "TunnelX v2.6.20 (2691) / Android v2.6.13 (2697): обновлено встроенное ядро Xray 26.10.31 для полноценного TUN на Windows (Discord, голос RTC, split-tunneling) и улучшен вход по ссылке.",
+    "winSha256": "c77499d84094ba8992ce6de0b284e394db6112f08b58d1b3c37bfd444e0037c8",
+    "winSig": "MEQCIH6/W9Hp3t0zpbWGbTSDA3bVwxlMBQ8Z32LyTLaUmPFdAiB8TYkJXowuSU/BDg9fAsVoLL8yib/gjfELeYFtBpgACw==",
     "apkSha256": "ef5d8bf7b0a970b89dc14f47bc76d6d8978859fba4cb2c3d23ab42e6445e65aa",
     "apkSig": "MEUCIBeepAUEDLtIQgYbz1Tb0Xa26zmDEUJOZ7hYfhIYFgqlAiEAx+33vw8c/En8E5dqHESaeQkPOY9v7IDSfAnjG3XA6eg="
 }
