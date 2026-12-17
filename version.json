@@ -1,16 +1,16 @@
 {
-    "build": 2692,
-    "version": "2.6.21",
+    "build": 2693,
+    "version": "2.6.22",
     "apkBuild": 2697,
     "apkVersion": "2.6.13",
     "setupUrl": "https://sub.scription.info/_tx_dl/TunnelX-Setup.exe",
-    "publishedAt": "2026-12-17T11:13:21Z",
+    "publishedAt": "2026-12-17T12:12:58Z",
     "downloadUrl": "https://sub.scription.info/_tx_dl/TunnelX-Windows-Portable.exe",
     "apkUrl": "https://sub.scription.info/_tx_dl/TunnelX.apk",
     "dmgUrl": "https://sub.scription.info/_tx_dl/TunnelX-macOS.dmg",
-    "notes": "TunnelX v2.6.21 (2692) / Android v2.6.13 (2697): исправлено отображение флагов и расположение кнопок окна на Windows, встроено ядро Xray 26.10.31 для полноценного TUN (Discord и голос RTC).",
-    "winSha256": "2d21ff530adaa104ed8fbe55ff38ad688d892bd96bda5a0b2531ec0c86f443d1",
-    "winSig": "MEQCIFFNX+BhDQxkHDYXK27UcKmFIoW3c2Zz45zHvNvt4OeRAiBU23w/gQrE8HFmcfPo8Z7tn83Zmd11chzk820/Fe3CgQ==",
+    "notes": "TunnelX v2.6.22 (2693) / Android v2.6.13 (2697): принудительный обход физического шлюза (/32) и WFP-защита DNS в режиме TUN на Windows (Discord и голос RTC), исправлен регистр и фильтрация split-tunneling.",
+    "winSha256": "36981f64427c4ec9b6c774e8c560acd9c00bc89bbed99a26b3b860f1b33d271d",
+    "winSig": "MEUCIQDvlvAXGE//+9hBL1goEmTVRnnD1Uup01a/GZJormthbwIgaYvmAeZ2rNgMXoXizZu9rGLEcRRFum10MbhJ+WoocPg=",
     "apkSha256": "ef5d8bf7b0a970b89dc14f47bc76d6d8978859fba4cb2c3d23ab42e6445e65aa",
     "apkSig": "MEUCIBeepAUEDLtIQgYbz1Tb0Xa26zmDEUJOZ7hYfhIYFgqlAiEAx+33vw8c/En8E5dqHESaeQkPOY9v7IDSfAnjG3XA6eg="
 }
