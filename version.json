@@ -1,16 +1,16 @@
 {
-    "build": 2695,
-    "version": "2.6.24",
+    "build": 2696,
+    "version": "2.6.25",
     "apkBuild": 2697,
     "apkVersion": "2.6.13",
     "setupUrl": "https://sub.scription.info/_tx_dl/TunnelX-Setup.exe",
-    "publishedAt": "2026-12-17T14:58:16Z",
+    "publishedAt": "2026-12-17T19:39:29Z",
     "downloadUrl": "https://sub.scription.info/_tx_dl/TunnelX-Windows-Portable.exe",
     "apkUrl": "https://sub.scription.info/_tx_dl/TunnelX.apk",
     "dmgUrl": "https://sub.scription.info/_tx_dl/TunnelX-macOS.dmg",
-    "notes": "TunnelX v2.6.24 (2695) / Android v2.6.13 (2697): голос Discord в режиме раздельного туннелирования (WebRTC UDP/STUN + Dual-Stack [::]), стабильный выбор лучшего релея (leastPing и исключение непроверенных/TSPU-блокированных релеев), фикс гонки connect/disconnect и автовосстановления системного прокси.",
-    "winSha256": "8fe36f902f6efdf544431378f1cfe229420c1aaa0887f1d549fcf79d517fe26b",
-    "winSig": "MEYCIQCjJ5apSEJuGNN/TKl3dumdGOEKiMQi7NdjbCj3elKiWQIhALP6tH7RMe3BpYRcTWemrFzaMBEz/bUC+I+45oKa+bws",
+    "notes": "TunnelX v2.6.25 (2696) / Android v2.6.13 (2697) / Apple v2.6.14 (2702): автоподхват подписки по прямой ссылке tunnelx://import?url=... в 1 клик (кнопка «Подключить» на странице подписки) без ручного копирования.",
+    "winSha256": "ed05c1987c0c2cf98d69796c8da3cb1e584571b6646615a24a2e561fdb46d9b0",
+    "winSig": "MEQCIGmeFYHzf361osvFgqClQwcVacLG2oEz9yohndPYUxduAiBQ9kZ5Uy7s6MgzAyQrHd0VQsPI8c96DtpLv2SqPuME3Q==",
     "apkSha256": "ef5d8bf7b0a970b89dc14f47bc76d6d8978859fba4cb2c3d23ab42e6445e65aa",
     "apkSig": "MEUCIBeepAUEDLtIQgYbz1Tb0Xa26zmDEUJOZ7hYfhIYFgqlAiEAx+33vw8c/En8E5dqHESaeQkPOY9v7IDSfAnjG3XA6eg="
 }
