@@ -33,7 +33,7 @@ jobs:
             src-tauri/target
           key: tunnelx-win-cargo-${{ hashFiles('src-tauri/Cargo.lock', 'src-tauri/Cargo.toml') }}
 
-      - name: Prepare embedded Xray v26.3.27 & Wintun in bin/
+      - name: Prepare embedded Xray v26.10.31, GeoData & Wintun in bin/
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path "bin" | Out-Null
@@ -42,7 +42,26 @@ jobs:
           if ($xrayZipSha -ne "d004c39288ce9ada487c6f398c7c545f7d749e44bdfdd59dbc9f865afba4e1ad") {
             throw "Unexpected Xray-windows-64.zip SHA-256: $xrayZipSha"
           }
-          Expand-Archive -Path "$env:RUNNER_TEMP\xray.zip" -DestinationPath "bin" -Force
+          New-Item -ItemType Directory -Force -Path "$env:RUNNER_TEMP\xray_geo" | Out-Null
+          Expand-Archive -Path "$env:RUNNER_TEMP\xray.zip" -DestinationPath "$env:RUNNER_TEMP\xray_geo" -Force
+          Copy-Item "$env:RUNNER_TEMP\xray_geo\geoip.dat" "bin\geoip.dat" -Force
+          Copy-Item "$env:RUNNER_TEMP\xray_geo\geosite.dat" "bin\geosite.dat" -Force
+
+          Invoke-WebRequest -Uri "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/xray.exe" -OutFile "bin\xray.exe"
+          $xrayExeSha = (Get-FileHash "bin\xray.exe" -Algorithm SHA256).Hash.ToLower()
+          if ($xrayExeSha -ne "d5b558191cccb1e92a5772b68b8cab67717b26f634b0f15153215f65ae982a7e") {
+            throw "Unexpected Xray 26.10.31 xray.exe SHA-256: $xrayExeSha"
+          }
+          $verOut = (& "bin\xray.exe" version) -join " "
+          Write-Output "Embedded Xray version: $verOut"
+          if ($verOut -notmatch "26\.10\.31") {
+            throw "Expected Xray 26.10.31, got: $verOut"
+          }
+          $ascii = [System.Text.Encoding]::ASCII.GetString([System.IO.File]::ReadAllBytes("bin\xray.exe"))
+          if ($ascii.IndexOf("autoSystemRoutingTable") -lt 0) {
+            throw "Embedded xray.exe is missing autoSystemRoutingTable TUN support!"
+          }
+
           Invoke-WebRequest -Uri "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/wintun.dll" -OutFile "bin\wintun.dll"
           $wintunSha = (Get-FileHash "bin\wintun.dll" -Algorithm SHA256).Hash.ToLower()
           if ($wintunSha -ne "e5da8447dc2c320edc0fc52fa01885c103de8c118481f683643cacc3220dafce") {
