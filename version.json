@@ -1,16 +1,16 @@
 {
-    "build": 2694,
-    "version": "2.6.23",
+    "build": 2695,
+    "version": "2.6.24",
     "apkBuild": 2697,
     "apkVersion": "2.6.13",
     "setupUrl": "https://sub.scription.info/_tx_dl/TunnelX-Setup.exe",
-    "publishedAt": "2026-12-17T13:46:45Z",
+    "publishedAt": "2026-12-17T14:58:16Z",
     "downloadUrl": "https://sub.scription.info/_tx_dl/TunnelX-Windows-Portable.exe",
     "apkUrl": "https://sub.scription.info/_tx_dl/TunnelX.apk",
     "dmgUrl": "https://sub.scription.info/_tx_dl/TunnelX-macOS.dmg",
-    "notes": "TunnelX v2.6.23 (2694) / Android v2.6.13 (2697): гибридный режим TUN + системный прокси на Windows, безопасный WFP-фильтр без блокировки DNS и автоочистка маршрутов, on-link DNS 198.18.0.2, исключение TSPU-заблокированных релеев (tlsOk=false).",
-    "winSha256": "5574733c9f2a51e7aac81fb8393856af0d1de2ece4b8b2e7ea83c16889faaa5d",
-    "winSig": "MEQCIHo3jpogM+Xe0MsnaY37ww9fK6TKjsvNxcLEbo/2pBKxAiADT+iQ9vGMO0ZR+7ZoXaeW4Do3yrEVgkl6VEbKqfDOGQ==",
+    "notes": "TunnelX v2.6.24 (2695) / Android v2.6.13 (2697): голос Discord в режиме раздельного туннелирования (WebRTC UDP/STUN + Dual-Stack [::]), стабильный выбор лучшего релея (leastPing и исключение непроверенных/TSPU-блокированных релеев), фикс гонки connect/disconnect и автовосстановления системного прокси.",
+    "winSha256": "8fe36f902f6efdf544431378f1cfe229420c1aaa0887f1d549fcf79d517fe26b",
+    "winSig": "MEYCIQCjJ5apSEJuGNN/TKl3dumdGOEKiMQi7NdjbCj3elKiWQIhALP6tH7RMe3BpYRcTWemrFzaMBEz/bUC+I+45oKa+bws",
     "apkSha256": "ef5d8bf7b0a970b89dc14f47bc76d6d8978859fba4cb2c3d23ab42e6445e65aa",
     "apkSig": "MEUCIBeepAUEDLtIQgYbz1Tb0Xa26zmDEUJOZ7hYfhIYFgqlAiEAx+33vw8c/En8E5dqHESaeQkPOY9v7IDSfAnjG3XA6eg="
 }
