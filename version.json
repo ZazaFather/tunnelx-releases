@@ -1,16 +1,16 @@
 {
-    "build": 2693,
-    "version": "2.6.22",
+    "build": 2694,
+    "version": "2.6.23",
     "apkBuild": 2697,
     "apkVersion": "2.6.13",
     "setupUrl": "https://sub.scription.info/_tx_dl/TunnelX-Setup.exe",
-    "publishedAt": "2026-12-17T12:12:58Z",
+    "publishedAt": "2026-12-17T13:46:45Z",
     "downloadUrl": "https://sub.scription.info/_tx_dl/TunnelX-Windows-Portable.exe",
     "apkUrl": "https://sub.scription.info/_tx_dl/TunnelX.apk",
     "dmgUrl": "https://sub.scription.info/_tx_dl/TunnelX-macOS.dmg",
-    "notes": "TunnelX v2.6.22 (2693) / Android v2.6.13 (2697): принудительный обход физического шлюза (/32) и WFP-защита DNS в режиме TUN на Windows (Discord и голос RTC), исправлен регистр и фильтрация split-tunneling.",
-    "winSha256": "36981f64427c4ec9b6c774e8c560acd9c00bc89bbed99a26b3b860f1b33d271d",
-    "winSig": "MEUCIQDvlvAXGE//+9hBL1goEmTVRnnD1Uup01a/GZJormthbwIgaYvmAeZ2rNgMXoXizZu9rGLEcRRFum10MbhJ+WoocPg=",
+    "notes": "TunnelX v2.6.23 (2694) / Android v2.6.13 (2697): гибридный режим TUN + системный прокси на Windows, безопасный WFP-фильтр без блокировки DNS и автоочистка маршрутов, on-link DNS 198.18.0.2, исключение TSPU-заблокированных релеев (tlsOk=false).",
+    "winSha256": "5574733c9f2a51e7aac81fb8393856af0d1de2ece4b8b2e7ea83c16889faaa5d",
+    "winSig": "MEQCIHo3jpogM+Xe0MsnaY37ww9fK6TKjsvNxcLEbo/2pBKxAiADT+iQ9vGMO0ZR+7ZoXaeW4Do3yrEVgkl6VEbKqfDOGQ==",
     "apkSha256": "ef5d8bf7b0a970b89dc14f47bc76d6d8978859fba4cb2c3d23ab42e6445e65aa",
     "apkSig": "MEUCIBeepAUEDLtIQgYbz1Tb0Xa26zmDEUJOZ7hYfhIYFgqlAiEAx+33vw8c/En8E5dqHESaeQkPOY9v7IDSfAnjG3XA6eg="
 }
