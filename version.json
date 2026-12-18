@@ -1,16 +1,16 @@
 {
-    "build": 2696,
-    "version": "2.6.25",
-    "apkBuild": 2697,
-    "apkVersion": "2.6.13",
+    "build": 2697,
+    "version": "2.6.27",
+    "apkBuild": 2699,
+    "apkVersion": "2.6.15",
     "setupUrl": "https://sub.scription.info/_tx_dl/TunnelX-Setup.exe",
-    "publishedAt": "2026-12-17T19:39:29Z",
+    "publishedAt": "2026-12-18T14:01:04Z",
     "downloadUrl": "https://sub.scription.info/_tx_dl/TunnelX-Windows-Portable.exe",
     "apkUrl": "https://sub.scription.info/_tx_dl/TunnelX.apk",
     "dmgUrl": "https://sub.scription.info/_tx_dl/TunnelX-macOS.dmg",
-    "notes": "TunnelX v2.6.25 (2696) / Android v2.6.13 (2697) / Apple v2.6.14 (2702): автоподхват подписки по прямой ссылке tunnelx://import?url=... в 1 клик (кнопка «Подключить» на странице подписки) без ручного копирования.",
-    "winSha256": "ed05c1987c0c2cf98d69796c8da3cb1e584571b6646615a24a2e561fdb46d9b0",
-    "winSig": "MEQCIGmeFYHzf361osvFgqClQwcVacLG2oEz9yohndPYUxduAiBQ9kZ5Uy7s6MgzAyQrHd0VQsPI8c96DtpLv2SqPuME3Q==",
-    "apkSha256": "ef5d8bf7b0a970b89dc14f47bc76d6d8978859fba4cb2c3d23ab42e6445e65aa",
-    "apkSig": "MEUCIBeepAUEDLtIQgYbz1Tb0Xa26zmDEUJOZ7hYfhIYFgqlAiEAx+33vw8c/En8E5dqHESaeQkPOY9v7IDSfAnjG3XA6eg="
+    "notes": "TunnelX v2.6.27 (2697) / Android v2.6.15 (2699) / Apple v2.6.15 (2704): компактный экран автоподключения подписки по ссылке с таймаутом 12 с и отменой по нажатию, исправлено переключение «Подкл. по запросу» на iOS.",
+    "winSha256": "7d53d63fd21cfb463368f334353911646a3075a9f9a214803b1b2c4aedcb9b89",
+    "winSig": "MEQCIGYCNImOtU87xBqT78Y4qr4d8qAiZNyz/fyFmsUeXWGSAiA4PkhB/BP7wrEVuIDkG7qibUc7CF1Vti4YPjHA9+Tg7g==",
+    "apkSha256": "8f73e0e6feab62bc5eccc98d288c76065161fcb0eb7f46c3ed523d5e66b1d4d9",
+    "apkSig": "MEUCIQC+CuTZ9C54Vjix1pJiv6QLQpnM4nj3fd8ijrZkxweSXQIgHO3FnLuy2yDXjj3sX8Hub+hqaQ0fRk1C9F/fZLh5Adg="
 }
