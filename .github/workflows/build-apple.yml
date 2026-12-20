@@ -57,6 +57,8 @@ jobs:
 
       - name: Compile-Only Check (iOS + macOS, no upload)
         if: ${{ (inputs.compile_only || '0') == '1' }}
+        env:
+          SKIP_IOS_ARCHIVE: ${{ github.event.inputs.skip_ios || '0' }}
         run: |
           set -o pipefail
           chmod +x ./apple/scripts/build_xcframeworks.sh
@@ -65,8 +67,12 @@ jobs:
           fi
           cd apple
           xcodegen generate --spec project.yml
-          xcodebuild -project TunnelX.xcodeproj -scheme TunnelX -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build | tail -n 40
-          xcodebuild -project TunnelX.xcodeproj -scheme TunnelXMac -configuration Release -sdk macosx CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build | tail -n 40
+          if [ "${SKIP_IOS_ARCHIVE}" != "1" ]; then
+            xcodebuild -project TunnelX.xcodeproj -scheme TunnelX -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build > /tmp/ios_build.log 2>&1 || { grep -E "error:|BUILD FAILED" /tmp/ios_build.log | tail -n 40; exit 1; }
+            echo "IOS_COMPILE_OK"
+          fi
+          xcodebuild -project TunnelX.xcodeproj -scheme TunnelXMac -configuration Release -sdk macosx CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build > /tmp/mac_build.log 2>&1 || { grep -E "error:|BUILD FAILED" /tmp/mac_build.log | tail -n 40; exit 1; }
+          echo "MACOS_COMPILE_OK"
 
       - name: Build, Sign, Notarize & Upload to App Store Connect
         if: ${{ (inputs.compile_only || '0') != '1' }}
