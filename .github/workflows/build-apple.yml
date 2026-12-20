@@ -65,7 +65,7 @@ jobs:
           fi
           cd apple
           xcodegen generate --spec project.yml
-          xcodebuild -project TunnelX.xcodeproj -scheme TunnelXApp -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build | tail -n 40
+          xcodebuild -project TunnelX.xcodeproj -scheme TunnelX -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build | tail -n 40
           xcodebuild -project TunnelX.xcodeproj -scheme TunnelXMac -configuration Release -sdk macosx CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build | tail -n 40
 
       - name: Build, Sign, Notarize & Upload to App Store Connect
