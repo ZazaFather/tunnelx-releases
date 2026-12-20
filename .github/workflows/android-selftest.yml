@@ -1,0 +1,270 @@
+name: Android Emulator E2E Self-Test (TunnelX APK)
+
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: 'APK URL to test'
+        required: false
+        default: 'https://sub.scription.info/_tx_dl/TunnelX-2.6.16-test.apk'
+      expected_sha256:
+        description: 'Expected SHA-256 of the downloaded APK (optional)'
+        required: false
+        default: 'd33a2d5fee644c7af81988e1495adfc07c46e5eabdc8d4eff8263869636c0a26'
+
+permissions:
+  contents: read
+
+jobs:
+  android-e2e:
+    name: Run TunnelX APK on Android 14 KVM Emulator
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Enable KVM group permissions
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -la /dev/kvm
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Prepare x86_64 Emulator-Compatible Signed Copy of Test APK
+        env:
+          APK_URL: ${{ github.event.inputs.apk_url || 'https://sub.scription.info/_tx_dl/TunnelX-2.6.16-test.apk' }}
+          EXPECTED_SHA: ${{ github.event.inputs.expected_sha256 || 'd33a2d5fee644c7af81988e1495adfc07c46e5eabdc8d4eff8263869636c0a26' }}
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          mkdir -p out work
+          curl -fsSL "$APK_URL" -o work/orig.apk
+          ACTUAL_SHA=$(sha256sum work/orig.apk | awk '{print $1}')
+          echo "Downloaded APK SHA-256: $ACTUAL_SHA" | tee out/apk_info.txt
+          if [ -n "$EXPECTED_SHA" ] && [ "$ACTUAL_SHA" != "$EXPECTED_SHA" ]; then
+            echo "SHA-256 mismatch! Expected $EXPECTED_SHA, got $ACTUAL_SHA" >&2
+            exit 1
+          fi
+
+          curl -fsSL "https://github.com/ZazaFather/tunnelx-releases/releases/download/v2.6.5/libv2ray.aar" -o work/libv2ray.aar
+          echo "2efdf731b1ed624eb1cb0d5a4d0aa95c0672e89f9702226d1ba2dc90308630b6  work/libv2ray.aar" | sha256sum -c -
+          mkdir -p work/jni_extract/lib/x86_64
+          unzip -p work/libv2ray.aar jni/x86_64/libgojni.so > work/jni_extract/lib/x86_64/libgojni.so
+
+          cp work/orig.apk work/patched.apk
+          zip -d work/patched.apk "META-INF/*" || true
+          (cd work/jni_extract && zip -0 ../patched.apk lib/x86_64/libgojni.so)
+
+          BT_VER=$(ls -1 "${ANDROID_HOME}/build-tools" | sort -V | tail -n 1)
+          BT_DIR="${ANDROID_HOME}/build-tools/${BT_VER}"
+          echo "Using build-tools: ${BT_DIR}" >> out/apk_info.txt
+
+          "${BT_DIR}/aapt" dump badging work/orig.apk | head -n 5 >> out/apk_info.txt || true
+          "${BT_DIR}/zipalign" -f -p 4 work/patched.apk work/aligned.apk
+
+          echo "${ANDROID_KEYSTORE_B64}" | base64 --decode > "${RUNNER_TEMP}/tx.p12"
+          "${BT_DIR}/apksigner" sign \
+            --ks "${RUNNER_TEMP}/tx.p12" \
+            --ks-pass env:ANDROID_KEYSTORE_PASSWORD \
+            --ks-key-alias "${ANDROID_KEY_ALIAS}" \
+            --key-pass env:ANDROID_KEY_PASSWORD \
+            --out work/TunnelX-emu.apk \
+            work/aligned.apk
+          rm -f "${RUNNER_TEMP}/tx.p12"
+          "${BT_DIR}/apksigner" verify --print-certs work/TunnelX-emu.apk >> out/apk_info.txt
+
+      - name: Write E2E Emulator Test Script
+        run: |
+          cat << 'EOF' > work/ui_helper.py
+          import re
+          import subprocess
+          import sys
+          import time
+          import xml.etree.ElementTree as ET
+
+          def sh(cmd, check=False):
+              return subprocess.run(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, check=check).stdout
+
+          def dump_xml(save_path=None):
+              for _ in range(4):
+                  sh("adb shell uiautomator dump /sdcard/uidump.xml")
+                  xml_txt = sh("adb shell cat /sdcard/uidump.xml")
+                  if "<hierarchy" in xml_txt:
+                      xml_txt = xml_txt[xml_txt.index("<hierarchy"):]
+                      if save_path:
+                          open(save_path, "w", encoding="utf-8").write(xml_txt)
+                      try:
+                          return ET.fromstring(xml_txt)
+                      except Exception:
+                          pass
+                  time.sleep(0.6)
+              return None
+
+          def parse_center(bounds):
+              m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", bounds or "")
+              if not m:
+                  return None
+              x1, y1, x2, y2 = map(int, m.groups())
+              return ((x1 + x2) // 2, (y1 + y2) // 2)
+
+          def tap_by_query(queries, res_ids=(), save_xml=None, timeout=10.0):
+              deadline = time.time() + timeout
+              while time.time() < deadline:
+                  root = dump_xml(save_xml)
+                  if root is not None:
+                      for node in root.iter("node"):
+                          txt = (node.attrib.get("text") or "") + " " + (node.attrib.get("content-desc") or "")
+                          rid = node.attrib.get("resource-id") or ""
+                          matched = any(q.lower() in txt.lower() for q in queries) or any(r == rid for r in res_ids)
+                          if matched:
+                              pt = parse_center(node.attrib.get("bounds"))
+                              if pt:
+                                  print(f"Tapping {pt} for text={txt.strip()!r} rid={rid!r}")
+                                  sh(f"adb shell input tap {pt[0]} {pt[1]}")
+                                  return True
+                  time.sleep(0.8)
+              print(f"WARN: Could not find {queries} / {res_ids}")
+              return False
+
+          if __name__ == "__main__":
+              action = sys.argv[1]
+              if action == "dump":
+                  root = dump_xml(sys.argv[2])
+                  if root is not None:
+                      texts = [n.attrib.get("text") for n in root.iter("node") if n.attrib.get("text")]
+                      print("VISIBLE_TEXTS:", texts)
+              elif action == "tap":
+                  out_xml = sys.argv[2]
+                  patterns = sys.argv[3].split("|")
+                  rids = sys.argv[4].split("|") if len(sys.argv) > 4 and sys.argv[4] else []
+                  ok = tap_by_query(patterns, rids, save_xml=out_xml, timeout=12.0)
+                  sys.exit(0 if ok else 1)
+          EOF
+
+          cat << 'EOF' > work/run_e2e.sh
+          #!/usr/bin/env bash
+          set -euo pipefail
+
+          echo "=== 1. Waiting for device stability & installing APK ==="
+          adb wait-for-device
+          adb shell settings put global window_animation_scale 0 || true
+          adb shell settings put global transition_animation_scale 0 || true
+          adb shell settings put global animator_duration_scale 0 || true
+          adb install -r work/TunnelX-emu.apk
+          adb shell dumpsys package com.tunnelx.vpn | grep -E "versionName|versionCode" | tee out/installed_version.txt
+          adb shell pm grant com.tunnelx.vpn android.permission.POST_NOTIFICATIONS || true
+
+          echo "=== 2. Cold Start & Auth Gate Verification ==="
+          adb logcat -c
+          adb shell am start -W -n com.tunnelx.vpn/.MainActivity
+          sleep 4
+          adb exec-out screencap -p > out/01_cold_start_auth_gate.png
+          python3 work/ui_helper.py dump out/01_auth_gate.xml | tee -a out/e2e_steps.log
+
+          echo "=== 3. Deep-Link Subscription Auto-Import + Variant B Location Skeleton ==="
+          adb shell "am start -a android.intent.action.VIEW -d 'tunnelx://import?url=https%3A%2F%2Fsub.scription.info%3A8443%2FS4L-Z2ZZaQn7Dz0E_selftest' com.tunnelx.vpn/.MainActivity"
+          sleep 1.5
+          adb exec-out screencap -p > out/02_skeleton_importing.png
+          python3 work/ui_helper.py dump out/02_skeleton.xml | tee -a out/e2e_steps.log || true
+
+          echo "=== 4. Verify 12s Watchdog Unlocks Dock When Link Unreachable ==="
+          sleep 13
+          adb exec-out screencap -p > out/03_invalid_link_recovered.png
+          python3 work/ui_helper.py dump out/03_recovered.xml | tee -a out/e2e_steps.log
+
+          echo "=== 5. Start Real VPN Tunnel (tg_free bootstrap) + Privacy Sheet + Android VpnDialogs ==="
+          python3 work/ui_helper.py tap out/04_before_tg_tap.xml "Войти через Telegram" "" | tee -a out/e2e_steps.log
+          sleep 2
+          adb exec-out screencap -p > out/04_privacy_consent_sheet.png
+          python3 work/ui_helper.py tap out/04_consent.xml "Принять и продолжить" "" | tee -a out/e2e_steps.log
+          sleep 2
+          adb exec-out screencap -p > out/05_system_vpn_dialog.png
+          python3 work/ui_helper.py tap out/05_vpndlg.xml "OK|ОК|Allow|Разрешить" "android:id/button1" | tee -a out/e2e_steps.log || true
+
+          echo "=== 6. Verify TunnelXVpnService & tun0 Interface ==="
+          sleep 7
+          adb shell ip addr > out/ip_addr_initial.txt
+          adb shell ps -A | grep -i tunnelx > out/ps_running.txt || true
+          # Bring MainActivity back to front in case OAuth browser opened after tg_free connected
+          adb shell am start -n com.tunnelx.vpn/.MainActivity || true
+          sleep 2
+          adb exec-out screencap -p > out/06_app_with_vpn_active.png
+
+          echo "=== 7. Stress-Test Network Handoff / Core Restart Race (2.6.16 #2700 Fix) ==="
+          for i in 1 2 3; do
+            echo "Handoff cycle $i: toggling wifi off/on while statsPoller runs..." | tee -a out/e2e_steps.log
+            adb shell svc wifi disable || true
+            sleep 2
+            adb shell svc wifi enable || true
+            sleep 3
+          done
+          sleep 3
+          adb shell ip addr > out/ip_addr_after_handoff.txt
+          adb shell ps -A | grep -i tunnelx > out/ps_after_handoff.txt || true
+          adb exec-out screencap -p > out/07_after_handoff_stress.png
+
+          echo "=== 8. Collect Logcat & Evaluate Health ==="
+          adb logcat -d > out/logcat_full.txt
+          python3 - << 'PY'
+          log = open("out/logcat_full.txt", "r", encoding="utf-8", errors="replace").read()
+          ip_init = open("out/ip_addr_initial.txt", "r", encoding="utf-8", errors="replace").read()
+          ip_after = open("out/ip_addr_after_handoff.txt", "r", encoding="utf-8", errors="replace").read()
+          xml02 = open("out/02_skeleton.xml", "r", encoding="utf-8", errors="replace").read() if __import__("os").path.exists("out/02_skeleton.xml") else ""
+          xml03 = open("out/03_recovered.xml", "r", encoding="utf-8", errors="replace").read() if __import__("os").path.exists("out/03_recovered.xml") else ""
+
+          fatal_lines = [l for l in log.splitlines() if "FATAL EXCEPTION" in l or ("AndroidRuntime" in l and "com.tunnelx.vpn" in l)]
+          anr_lines = [l for l in log.splitlines() if "ANR in com.tunnelx.vpn" in l]
+          unexpected_exit = [l for l in log.splitlines() if "xray_unexpected_exit" in l]
+          vpn_lines = [l for l in log.splitlines() if any(k in l for k in ("TunnelXVpnService", "GoLog", "libv2ray", "VpnService", "coreRestart"))]
+
+          summary = [
+              f"APK_VERSION_CHECK: {open('out/installed_version.txt').read().strip()}",
+              f"TUN0_CREATED_INITIAL: {'tun0' in ip_init}",
+              f"TUN0_ALIVE_AFTER_3X_HANDOFF: {'tun0' in ip_after}",
+              f"SKELETON_DOCK_RENDERED: {'Подключаем ваш профиль' in xml02 or 'ЛОКАЦИИ' in xml02}",
+              f"INVALID_LINK_RECOVERED_CLEANLY: {'Войти через Telegram' in xml03 and 'Подключаем ваш профиль' not in xml03}",
+              f"FATAL_EXCEPTIONS: {len(fatal_lines)}",
+              f"ANRS: {len(anr_lines)}",
+              f"XRAY_UNEXPECTED_EXIT_COUNT: {len(unexpected_exit)}",
+              f"VPN_LOG_LINES_CAPTURED: {len(vpn_lines)}",
+              "--- SAMPLE VPN LOGS ---",
+              *vpn_lines[:40],
+          ]
+          rep = "\n".join(summary)
+          print(rep)
+          open("out/summary.txt", "w", encoding="utf-8").write(rep + "\n")
+          if fatal_lines or anr_lines or unexpected_exit:
+              print("ERRORS DETECTED:", fatal_lines, anr_lines, unexpected_exit)
+              raise SystemExit(1)
+          PY
+          EOF
+          chmod +x work/run_e2e.sh
+
+      - name: Boot Android 14 (API 34) Emulator & Execute E2E Suite
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          heap-size: 512M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: ./work/run_e2e.sh
+
+      - name: Upload Screenshots, UI Dumps & Logcat Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-selftest-results
+          path: out
+          retention-days: 7
