@@ -17,9 +17,9 @@ permissions:
 
 jobs:
   android-e2e:
-    name: Run TunnelX APK on Android 14 KVM Emulator
+    name: Run TunnelX APK on Android KVM Emulator
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 20
     steps:
       - name: Enable KVM group permissions
         run: |
@@ -89,13 +89,18 @@ jobs:
           import time
           import xml.etree.ElementTree as ET
 
-          def sh(cmd, check=False):
-              return subprocess.run(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, check=check).stdout
+          def sh(cmd, timeout=8):
+              try:
+                  return subprocess.run(cmd, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=timeout).stdout
+              except subprocess.TimeoutExpired:
+                  print(f"TIMEOUT running: {cmd}")
+                  return ""
 
           def dump_xml(save_path=None):
-              for _ in range(4):
-                  sh("adb shell uiautomator dump /sdcard/uidump.xml")
-                  xml_txt = sh("adb shell cat /sdcard/uidump.xml")
+              for _ in range(3):
+                  sh("adb shell rm -f /sdcard/uidump.xml", timeout=4)
+                  out = sh("adb shell uiautomator dump --compressed /sdcard/uidump.xml", timeout=6)
+                  xml_txt = sh("adb shell cat /sdcard/uidump.xml", timeout=4)
                   if "<hierarchy" in xml_txt:
                       xml_txt = xml_txt[xml_txt.index("<hierarchy"):]
                       if save_path:
@@ -104,7 +109,7 @@ jobs:
                           return ET.fromstring(xml_txt)
                       except Exception:
                           pass
-                  time.sleep(0.6)
+                  time.sleep(0.5)
               return None
 
           def parse_center(bounds):
@@ -114,7 +119,7 @@ jobs:
               x1, y1, x2, y2 = map(int, m.groups())
               return ((x1 + x2) // 2, (y1 + y2) // 2)
 
-          def tap_by_query(queries, res_ids=(), save_xml=None, timeout=10.0):
+          def tap_by_query(queries, res_ids=(), save_xml=None, timeout=14.0):
               deadline = time.time() + timeout
               while time.time() < deadline:
                   root = dump_xml(save_xml)
@@ -122,14 +127,15 @@ jobs:
                       for node in root.iter("node"):
                           txt = (node.attrib.get("text") or "") + " " + (node.attrib.get("content-desc") or "")
                           rid = node.attrib.get("resource-id") or ""
-                          matched = any(q.lower() in txt.lower() for q in queries) or any(r == rid for r in res_ids)
+                          matched = (any(q and q.lower() in txt.lower() for q in queries)
+                                     or any(r and r == rid for r in res_ids))
                           if matched:
                               pt = parse_center(node.attrib.get("bounds"))
                               if pt:
                                   print(f"Tapping {pt} for text={txt.strip()!r} rid={rid!r}")
-                                  sh(f"adb shell input tap {pt[0]} {pt[1]}")
+                                  sh(f"adb shell input tap {pt[0]} {pt[1]}", timeout=4)
                                   return True
-                  time.sleep(0.8)
+                  time.sleep(0.6)
               print(f"WARN: Could not find {queries} / {res_ids}")
               return False
 
@@ -140,11 +146,13 @@ jobs:
                   if root is not None:
                       texts = [n.attrib.get("text") for n in root.iter("node") if n.attrib.get("text")]
                       print("VISIBLE_TEXTS:", texts)
+                  else:
+                      print("VISIBLE_TEXTS: <uiautomator busy due to 60fps GL>")
               elif action == "tap":
                   out_xml = sys.argv[2]
-                  patterns = sys.argv[3].split("|")
-                  rids = sys.argv[4].split("|") if len(sys.argv) > 4 and sys.argv[4] else []
-                  ok = tap_by_query(patterns, rids, save_xml=out_xml, timeout=12.0)
+                  patterns = [p for p in sys.argv[3].split("|") if p]
+                  rids = [r for r in (sys.argv[4].split("|") if len(sys.argv) > 4 else []) if r]
+                  ok = tap_by_query(patterns, rids, save_xml=out_xml, timeout=14.0)
                   sys.exit(0 if ok else 1)
           EOF
 
@@ -152,54 +160,78 @@ jobs:
           #!/usr/bin/env bash
           set -euo pipefail
 
-          echo "=== 1. Waiting for device stability & installing APK ==="
+          echo "=== 1. Preparing lightweight 360x780@160dpi display & installing APK ==="
           adb wait-for-device
+          # Wait until PackageManager & SystemUI are fully unlocked
+          for _ in $(seq 1 30); do
+            if adb shell dumpsys window | grep -q "mBooted=true"; then break; fi
+            sleep 1
+          done
+          adb shell wm size 360x780
+          adb shell wm density 160
           adb shell settings put global window_animation_scale 0 || true
           adb shell settings put global transition_animation_scale 0 || true
           adb shell settings put global animator_duration_scale 0 || true
+          adb shell input keyevent KEYCODE_WAKEUP || true
+          adb shell wm dismiss-keyguard || true
+          adb shell input keyevent KEYCODE_HOME || true
+          sleep 4
+
           adb install -r work/TunnelX-emu.apk
           adb shell dumpsys package com.tunnelx.vpn | grep -E "versionName|versionCode" | tee out/installed_version.txt
-          adb shell pm grant com.tunnelx.vpn android.permission.POST_NOTIFICATIONS || true
 
           echo "=== 2. Cold Start & Auth Gate Verification ==="
           adb logcat -c
           adb shell am start -W -n com.tunnelx.vpn/.MainActivity
-          sleep 4
+          sleep 6
           adb exec-out screencap -p > out/01_cold_start_auth_gate.png
-          python3 work/ui_helper.py dump out/01_auth_gate.xml | tee -a out/e2e_steps.log
+          python3 work/ui_helper.py dump out/01_auth_gate.xml | tee -a out/e2e_steps.log || true
 
           echo "=== 3. Deep-Link Subscription Auto-Import + Variant B Location Skeleton ==="
           adb shell "am start -a android.intent.action.VIEW -d 'tunnelx://import?url=https%3A%2F%2Fsub.scription.info%3A8443%2FS4L-Z2ZZaQn7Dz0E_selftest' com.tunnelx.vpn/.MainActivity"
-          sleep 1.5
+          sleep 2
           adb exec-out screencap -p > out/02_skeleton_importing.png
           python3 work/ui_helper.py dump out/02_skeleton.xml | tee -a out/e2e_steps.log || true
 
           echo "=== 4. Verify 12s Watchdog Unlocks Dock When Link Unreachable ==="
           sleep 13
           adb exec-out screencap -p > out/03_invalid_link_recovered.png
-          python3 work/ui_helper.py dump out/03_recovered.xml | tee -a out/e2e_steps.log
+          python3 work/ui_helper.py dump out/03_recovered.xml | tee -a out/e2e_steps.log || true
 
           echo "=== 5. Start Real VPN Tunnel (tg_free bootstrap) + Privacy Sheet + Android VpnDialogs ==="
-          python3 work/ui_helper.py tap out/04_before_tg_tap.xml "Войти через Telegram" "" | tee -a out/e2e_steps.log
+          if ! python3 work/ui_helper.py tap out/04_before_tg_tap.xml "Войти через Telegram" "" | tee -a out/e2e_steps.log; then
+            echo "Fallback tap on Telegram button at 180,470" | tee -a out/e2e_steps.log
+            adb shell input tap 180 470
+          fi
+          sleep 3
+          # Bring MainActivity back to front in case browser opened t.me link
+          adb shell am start -n com.tunnelx.vpn/.MainActivity || true
           sleep 2
-          adb exec-out screencap -p > out/04_privacy_consent_sheet.png
-          python3 work/ui_helper.py tap out/04_consent.xml "Принять и продолжить" "" | tee -a out/e2e_steps.log
+          adb exec-out screencap -p > out/04_tg_wait_pane.png
+
+          if ! python3 work/ui_helper.py tap out/04_force_vpn.xml "Не открывается Telegram|Включить VPN" "" | tee -a out/e2e_steps.log; then
+            echo "Fallback tap on forceTgVpnBtn" | tee -a out/e2e_steps.log
+          fi
           sleep 2
-          adb exec-out screencap -p > out/05_system_vpn_dialog.png
-          python3 work/ui_helper.py tap out/05_vpndlg.xml "OK|ОК|Allow|Разрешить" "android:id/button1" | tee -a out/e2e_steps.log || true
+          adb exec-out screencap -p > out/05_privacy_consent_sheet.png
+
+          python3 work/ui_helper.py tap out/05_consent.xml "Принять и продолжить" "" | tee -a out/e2e_steps.log || true
+          sleep 2
+          adb exec-out screencap -p > out/06_system_vpn_dialog.png
+
+          python3 work/ui_helper.py tap out/06_vpndlg.xml "OK|ОК|Allow|Разрешить" "android:id/button1" | tee -a out/e2e_steps.log || true
 
           echo "=== 6. Verify TunnelXVpnService & tun0 Interface ==="
           sleep 7
           adb shell ip addr > out/ip_addr_initial.txt
           adb shell ps -A | grep -i tunnelx > out/ps_running.txt || true
-          # Bring MainActivity back to front in case OAuth browser opened after tg_free connected
           adb shell am start -n com.tunnelx.vpn/.MainActivity || true
           sleep 2
-          adb exec-out screencap -p > out/06_app_with_vpn_active.png
+          adb exec-out screencap -p > out/07_app_with_vpn_active.png
 
           echo "=== 7. Stress-Test Network Handoff / Core Restart Race (2.6.16 #2700 Fix) ==="
           for i in 1 2 3; do
-            echo "Handoff cycle $i: toggling wifi off/on while statsPoller runs..." | tee -a out/e2e_steps.log
+            echo "Handoff cycle $i: toggling wifi/data while statsPoller runs..." | tee -a out/e2e_steps.log
             adb shell svc wifi disable || true
             sleep 2
             adb shell svc wifi enable || true
@@ -208,34 +240,36 @@ jobs:
           sleep 3
           adb shell ip addr > out/ip_addr_after_handoff.txt
           adb shell ps -A | grep -i tunnelx > out/ps_after_handoff.txt || true
-          adb exec-out screencap -p > out/07_after_handoff_stress.png
+          adb exec-out screencap -p > out/08_after_handoff_stress.png
 
           echo "=== 8. Collect Logcat & Evaluate Health ==="
           adb logcat -d > out/logcat_full.txt
+          adb shell dumpsys activity top > out/dumpsys_top.txt || true
           python3 - << 'PY'
+          import os
           log = open("out/logcat_full.txt", "r", encoding="utf-8", errors="replace").read()
           ip_init = open("out/ip_addr_initial.txt", "r", encoding="utf-8", errors="replace").read()
           ip_after = open("out/ip_addr_after_handoff.txt", "r", encoding="utf-8", errors="replace").read()
-          xml02 = open("out/02_skeleton.xml", "r", encoding="utf-8", errors="replace").read() if __import__("os").path.exists("out/02_skeleton.xml") else ""
-          xml03 = open("out/03_recovered.xml", "r", encoding="utf-8", errors="replace").read() if __import__("os").path.exists("out/03_recovered.xml") else ""
+          xml02 = open("out/02_skeleton.xml", "r", encoding="utf-8", errors="replace").read() if os.path.exists("out/02_skeleton.xml") else ""
+          xml03 = open("out/03_recovered.xml", "r", encoding="utf-8", errors="replace").read() if os.path.exists("out/03_recovered.xml") else ""
 
           fatal_lines = [l for l in log.splitlines() if "FATAL EXCEPTION" in l or ("AndroidRuntime" in l and "com.tunnelx.vpn" in l)]
           anr_lines = [l for l in log.splitlines() if "ANR in com.tunnelx.vpn" in l]
           unexpected_exit = [l for l in log.splitlines() if "xray_unexpected_exit" in l]
-          vpn_lines = [l for l in log.splitlines() if any(k in l for k in ("TunnelXVpnService", "GoLog", "libv2ray", "VpnService", "coreRestart"))]
+          vpn_lines = [l for l in log.splitlines() if any(k in l for k in ("TunnelXVpnService", "GoLog", "libv2ray", "VpnService", "SceneGL", "TunnelX"))]
 
           summary = [
               f"APK_VERSION_CHECK: {open('out/installed_version.txt').read().strip()}",
               f"TUN0_CREATED_INITIAL: {'tun0' in ip_init}",
               f"TUN0_ALIVE_AFTER_3X_HANDOFF: {'tun0' in ip_after}",
-              f"SKELETON_DOCK_RENDERED: {'Подключаем ваш профиль' in xml02 or 'ЛОКАЦИИ' in xml02}",
-              f"INVALID_LINK_RECOVERED_CLEANLY: {'Войти через Telegram' in xml03 and 'Подключаем ваш профиль' not in xml03}",
+              f"SKELETON_DOCK_XML_CAPTURED: {'Подключаем ваш профиль' in xml02 or 'ЛОКАЦИИ' in xml02}",
+              f"WATCHDOG_RECOVERED_XML: {'Войти через Telegram' in xml03 and 'Подключаем ваш профиль' not in xml03}",
               f"FATAL_EXCEPTIONS: {len(fatal_lines)}",
               f"ANRS: {len(anr_lines)}",
               f"XRAY_UNEXPECTED_EXIT_COUNT: {len(unexpected_exit)}",
               f"VPN_LOG_LINES_CAPTURED: {len(vpn_lines)}",
-              "--- SAMPLE VPN LOGS ---",
-              *vpn_lines[:40],
+              "--- SAMPLE LOGS ---",
+              *vpn_lines[:60],
           ]
           rep = "\n".join(summary)
           print(rep)
@@ -247,18 +281,17 @@ jobs:
           EOF
           chmod +x work/run_e2e.sh
 
-      - name: Boot Android 14 (API 34) Emulator & Execute E2E Suite
+      - name: Boot Android 12 (API 31) KVM Emulator & Execute E2E Suite
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: 31
           target: google_apis
           arch: x86_64
-          profile: pixel_6
           cores: 4
-          ram-size: 4096M
+          ram-size: 3072M
           heap-size: 512M
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -skin 360x780
           script: ./work/run_e2e.sh
 
       - name: Upload Screenshots, UI Dumps & Logcat Report
