@@ -53,7 +53,14 @@ jobs:
 
       - name: Install XcodeGen
         run: |
-          brew install xcodegen
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            curl -fsSL "https://github.com/yonaskolb/XcodeGen/releases/download/2.44.1/xcodegen.artifactbundle.zip" -o /tmp/xcodegen.zip
+            unzip -q /tmp/xcodegen.zip -d /tmp/xcodegen_bin
+            XGEN=$(find /tmp/xcodegen_bin -type f -name xcodegen | head -n 1)
+            chmod +x "$XGEN"
+            sudo ln -sf "$XGEN" /usr/local/bin/xcodegen
+          fi
+          xcodegen --version
 
       - name: Compile-Only Check (iOS + macOS, no upload)
         if: ${{ (inputs.compile_only || '0') == '1' }}
