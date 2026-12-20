@@ -3,14 +3,18 @@ name: Build & Publish TunnelX Android Signed APK & Play AAB
 on:
   workflow_dispatch:
     inputs:
+      client_ref:
+        description: 'Branch or SHA in tunnelx-client to build'
+        required: false
+        default: 'main'
+      publish_release:
+        description: 'Upload APK to Latest GitHub Release (1 = yes, 0 = artifact only)'
+        required: false
+        default: '1'
       verify_only:
         description: 'Produce lightweight (<5MB) signed verification APK without publishing to Latest Release (1 = yes)'
         required: false
         default: '0'
-  push:
-    branches: [ main ]
-    paths:
-      - '.github/workflows/build-android.yml'
 
 permissions:
   contents: write
@@ -25,6 +29,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: ZazaFather/tunnelx-client
+          ref: ${{ inputs.client_ref || 'main' }}
           ssh-key: ${{ secrets.CLIENT_DEPLOY_KEY }}
 
       - name: Set up JDK 17
@@ -113,7 +118,7 @@ jobs:
           retention-days: 7
 
       - name: Publish Signed TunnelX.apk to Latest Release
-        if: ${{ github.event.inputs.verify_only != '1' }}
+        if: ${{ github.event.inputs.verify_only != '1' && (inputs.publish_release || '1') == '1' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |

@@ -3,6 +3,14 @@ name: Build & Publish TunnelX Apple (iOS AppStore + macOS Notarized DMG)
 on:
   workflow_dispatch:
     inputs:
+      client_ref:
+        description: 'Branch or SHA in tunnelx-client to build'
+        required: false
+        default: 'main'
+      compile_only:
+        description: 'Compile iOS + macOS targets only without signing or App Store Connect upload (1 = yes)'
+        required: false
+        default: '0'
       skip_ios:
         description: 'Skip iOS IPA build (build & notarize macOS DMG only)'
         required: false
@@ -28,6 +36,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: ZazaFather/tunnelx-client
+          ref: ${{ inputs.client_ref || 'main' }}
           ssh-key: ${{ secrets.CLIENT_DEPLOY_KEY }}
 
       - name: Setup Go 1.24
@@ -46,7 +55,21 @@ jobs:
         run: |
           brew install xcodegen
 
+      - name: Compile-Only Check (iOS + macOS, no upload)
+        if: ${{ (inputs.compile_only || '0') == '1' }}
+        run: |
+          set -o pipefail
+          chmod +x ./apple/scripts/build_xcframeworks.sh
+          if [ ! -d "apple/Frameworks/TunnelXXray.xcframework" ]; then
+            ./apple/scripts/build_xcframeworks.sh
+          fi
+          cd apple
+          xcodegen generate --spec project.yml
+          xcodebuild -project TunnelX.xcodeproj -scheme TunnelXApp -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build | tail -n 40
+          xcodebuild -project TunnelX.xcodeproj -scheme TunnelXMac -configuration Release -sdk macosx CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build | tail -n 40
+
       - name: Build, Sign, Notarize & Upload to App Store Connect
+        if: ${{ (inputs.compile_only || '0') != '1' }}
         env:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           APPLE_PRIVATE_KEY_PEM: ${{ secrets.APPLE_PRIVATE_KEY_PEM }}
@@ -64,7 +87,7 @@ jobs:
           ./apple/scripts/build_all_apple.sh
 
       - name: Auto-Distribute iOS Build to External TestFlight
-        if: ${{ github.event.inputs.skip_ios != '1' && github.event.inputs.skip_external_testflight != '1' }}
+        if: ${{ (inputs.compile_only || '0') != '1' && github.event.inputs.skip_ios != '1' && github.event.inputs.skip_external_testflight != '1' }}
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
@@ -74,6 +97,7 @@ jobs:
           python3 ./apple/scripts/publish_testflight_external.py
 
       - name: Publish Notarized TunnelX-macOS.dmg to Latest Release
+        if: ${{ (inputs.compile_only || '0') != '1' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
