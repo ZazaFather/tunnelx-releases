@@ -193,13 +193,13 @@ jobs:
           adb wait-for-device
           # Temporarily drop outbound 443 SYN so the app stays in live importing state while we capture the Variant B skeleton
           adb shell "iptables -I OUTPUT -p tcp --dport 443 -j DROP" || true
-          adb shell "am start -a android.intent.action.VIEW -d 'tunnelx://import?url=https%3A%2F%2Fsub.scription.info%2FS4L-Z2ZZaQn7Dz0E_selftest' com.tunnelx.vpn/.MainActivity"
-          sleep 1.5
+          adb shell "am start -W -a android.intent.action.VIEW -d 'tunnelx://import?url=https%3A%2F%2Fsub.scription.info%2FS4L-Z2ZZaQn7Dz0E_selftest' com.tunnelx.vpn/.MainActivity"
+          sleep 3
           adb exec-out screencap -p > out/02_skeleton_importing.png
           python3 work/ui_helper.py dump out/02_skeleton.xml | tee -a out/e2e_steps.log || true
 
           echo "=== 4. Verify 12s Watchdog Unlocks Dock When Network Drops Packets ==="
-          sleep 12
+          sleep 11
           adb shell "iptables -D OUTPUT -p tcp --dport 443 -j DROP" || true
           sleep 1
           adb exec-out screencap -p > out/03_watchdog_recovered.png
@@ -227,7 +227,7 @@ jobs:
           sleep 2
           adb exec-out screencap -p > out/06_system_vpn_dialog.png
 
-          python3 work/ui_helper.py tap out/06_vpndlg.xml "OK|ОК|Allow|Разрешить" "android:id/button1" | tee -a out/e2e_steps.log || true
+          python3 work/ui_helper.py tap out/06_vpndlg.xml "" "android:id/button1" | tee -a out/e2e_steps.log || true
 
           echo "=== 6. Verify TunnelXVpnService & tun0 Interface ==="
           sleep 7
