@@ -188,21 +188,29 @@ jobs:
           python3 work/ui_helper.py dump out/01_auth_gate.xml | tee -a out/e2e_steps.log || true
 
           echo "=== 3. Deep-Link Subscription Auto-Import + Variant B Location Skeleton ==="
-          adb shell "am start -a android.intent.action.VIEW -d 'tunnelx://import?url=https%3A%2F%2Fsub.scription.info%3A8443%2FS4L-Z2ZZaQn7Dz0E_selftest' com.tunnelx.vpn/.MainActivity"
-          sleep 2
+          adb root || true
+          sleep 1
+          adb wait-for-device
+          # Temporarily drop outbound 443 SYN so the app stays in live importing state while we capture the Variant B skeleton
+          adb shell "iptables -I OUTPUT -p tcp --dport 443 -j DROP" || true
+          adb shell "am start -a android.intent.action.VIEW -d 'tunnelx://import?url=https%3A%2F%2Fsub.scription.info%2FS4L-Z2ZZaQn7Dz0E_selftest' com.tunnelx.vpn/.MainActivity"
+          sleep 1.5
           adb exec-out screencap -p > out/02_skeleton_importing.png
           python3 work/ui_helper.py dump out/02_skeleton.xml | tee -a out/e2e_steps.log || true
 
-          echo "=== 4. Verify 12s Watchdog Unlocks Dock When Link Unreachable ==="
-          sleep 13
-          adb exec-out screencap -p > out/03_invalid_link_recovered.png
+          echo "=== 4. Verify 12s Watchdog Unlocks Dock When Network Drops Packets ==="
+          sleep 12
+          adb shell "iptables -D OUTPUT -p tcp --dport 443 -j DROP" || true
+          sleep 1
+          adb exec-out screencap -p > out/03_watchdog_recovered.png
           python3 work/ui_helper.py dump out/03_recovered.xml | tee -a out/e2e_steps.log || true
 
+          # Return to Choose screen if currently on Sub Link fallback screen
+          python3 work/ui_helper.py tap out/03_back.xml "НАЗАД" "" | tee -a out/e2e_steps.log || true
+          sleep 1
+
           echo "=== 5. Start Real VPN Tunnel (tg_free bootstrap) + Privacy Sheet + Android VpnDialogs ==="
-          if ! python3 work/ui_helper.py tap out/04_before_tg_tap.xml "Войти через Telegram" "" | tee -a out/e2e_steps.log; then
-            echo "Fallback tap on Telegram button at 180,470" | tee -a out/e2e_steps.log
-            adb shell input tap 180 470
-          fi
+          python3 work/ui_helper.py tap out/04_before_tg_tap.xml "ВОЙТИ ЧЕРЕЗ TELEGRAM" "" | tee -a out/e2e_steps.log
           sleep 3
           # Bring MainActivity back to front in case browser opened t.me link
           adb shell am start -n com.tunnelx.vpn/.MainActivity || true
@@ -263,7 +271,7 @@ jobs:
               f"TUN0_CREATED_INITIAL: {'tun0' in ip_init}",
               f"TUN0_ALIVE_AFTER_3X_HANDOFF: {'tun0' in ip_after}",
               f"SKELETON_DOCK_XML_CAPTURED: {'Подключаем ваш профиль' in xml02 or 'ЛОКАЦИИ' in xml02}",
-              f"WATCHDOG_RECOVERED_XML: {'Войти через Telegram' in xml03 and 'Подключаем ваш профиль' not in xml03}",
+              f"WATCHDOG_RECOVERED_XML: {'Подключаем ваш профиль' not in xml03 and ('ВОЙТИ ЧЕРЕЗ TELEGRAM' in xml03.upper() or 'ВХОД ПО ССЫЛКЕ' in xml03.upper() or 'ПРЕВЫШЕНО' in xml03.upper())}",
               f"FATAL_EXCEPTIONS: {len(fatal_lines)}",
               f"ANRS: {len(anr_lines)}",
               f"XRAY_UNEXPECTED_EXIT_COUNT: {len(unexpected_exit)}",
