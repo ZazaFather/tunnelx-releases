@@ -1,16 +1,16 @@
 {
-    "build": 2697,
-    "version": "2.6.27",
+    "build": 2698,
+    "version": "2.6.28",
     "apkBuild": 2699,
     "apkVersion": "2.6.15",
     "setupUrl": "https://sub.scription.info/_tx_dl/TunnelX-Setup.exe",
-    "publishedAt": "2026-12-18T14:01:04Z",
+    "publishedAt": "2026-12-19T11:06:04Z",
     "downloadUrl": "https://sub.scription.info/_tx_dl/TunnelX-Windows-Portable.exe",
     "apkUrl": "https://sub.scription.info/_tx_dl/TunnelX.apk",
     "dmgUrl": "https://sub.scription.info/_tx_dl/TunnelX-macOS.dmg",
-    "notes": "TunnelX v2.6.27 (2697) / Android v2.6.15 (2699) / Apple v2.6.15 (2704): компактный экран автоподключения подписки по ссылке с таймаутом 12 с и отменой по нажатию, исправлено переключение «Подкл. по запросу» на iOS.",
-    "winSha256": "7d53d63fd21cfb463368f334353911646a3075a9f9a214803b1b2c4aedcb9b89",
-    "winSig": "MEQCIGYCNImOtU87xBqT78Y4qr4d8qAiZNyz/fyFmsUeXWGSAiA4PkhB/BP7wrEVuIDkG7qibUc7CF1Vti4YPjHA9+Tg7g==",
+    "notes": "TunnelX v2.6.28 (2698): превью списка локаций при подключении подписки по ссылке, исправлено поднятие шторки при запуске по ссылке.",
+    "winSha256": "a638adf21845afb35e9281e1a6bed27ca0d378d0dd3c461eec655ddfc392ec9d",
+    "winSig": "MEUCIQDmGpGssLbEMo9lSZM6WqJcHE6IFIASHkkxqudMNNd9qwIgcYvkqqfaKVEnEloqfG58af2E6vShgy1qfLLa0K5o/NM=",
     "apkSha256": "8f73e0e6feab62bc5eccc98d288c76065161fcb0eb7f46c3ed523d5e66b1d4d9",
     "apkSig": "MEUCIQC+CuTZ9C54Vjix1pJiv6QLQpnM4nj3fd8ijrZkxweSXQIgHO3FnLuy2yDXjj3sX8Hub+hqaQ0fRk1C9F/fZLh5Adg="
 }
