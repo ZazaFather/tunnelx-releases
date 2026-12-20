@@ -1,16 +1,16 @@
 {
     "build": 2698,
     "version": "2.6.28",
-    "apkBuild": 2699,
-    "apkVersion": "2.6.15",
+    "apkBuild": 2700,
+    "apkVersion": "2.6.16",
     "setupUrl": "https://sub.scription.info/_tx_dl/TunnelX-Setup.exe",
-    "publishedAt": "2026-12-19T11:06:04Z",
+    "publishedAt": "2026-12-20T12:45:47Z",
     "downloadUrl": "https://sub.scription.info/_tx_dl/TunnelX-Windows-Portable.exe",
     "apkUrl": "https://sub.scription.info/_tx_dl/TunnelX.apk",
     "dmgUrl": "https://sub.scription.info/_tx_dl/TunnelX-macOS.dmg",
-    "notes": "TunnelX v2.6.28 (2698): превью списка локаций при подключении подписки по ссылке, исправлено поднятие шторки при запуске по ссылке.",
+    "notes": "TunnelX v2.6.28 (2698) / Android v2.6.16 (2700): устранены ложные срабатывания watchdog и сбои переключения резервных релеев на Android, добавлено превью списка локаций при подключении подписки по ссылке.",
     "winSha256": "a638adf21845afb35e9281e1a6bed27ca0d378d0dd3c461eec655ddfc392ec9d",
     "winSig": "MEUCIQDmGpGssLbEMo9lSZM6WqJcHE6IFIASHkkxqudMNNd9qwIgcYvkqqfaKVEnEloqfG58af2E6vShgy1qfLLa0K5o/NM=",
-    "apkSha256": "8f73e0e6feab62bc5eccc98d288c76065161fcb0eb7f46c3ed523d5e66b1d4d9",
-    "apkSig": "MEUCIQC+CuTZ9C54Vjix1pJiv6QLQpnM4nj3fd8ijrZkxweSXQIgHO3FnLuy2yDXjj3sX8Hub+hqaQ0fRk1C9F/fZLh5Adg="
+    "apkSha256": "d33a2d5fee644c7af81988e1495adfc07c46e5eabdc8d4eff8263869636c0a26",
+    "apkSig": "MEUCIDeA+nL1KbwMpyxPlOzIIrbLyS9g6ZQB3IRzLa+XXXc/AiEAlyq/Hkd6XFeU/MSB9cKErx1R3xzVdFpmziR+oSP/bnY="
 }
