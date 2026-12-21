@@ -1,16 +1,16 @@
 {
-    "build": 2708,
-    "version": "2.6.29",
+    "build": 2710,
+    "version": "2.6.30",
     "apkBuild": 2709,
     "apkVersion": "2.6.17",
     "setupUrl": "https://sub.scription.info/_tx_dl/TunnelX-Setup.exe",
-    "publishedAt": "2026-12-20T23:57:50Z",
+    "publishedAt": "2026-12-21T18:12:00Z",
     "downloadUrl": "https://sub.scription.info/_tx_dl/TunnelX-Windows-Portable.exe",
     "apkUrl": "https://sub.scription.info/_tx_dl/TunnelX.apk",
     "dmgUrl": "https://sub.scription.info/_tx_dl/TunnelX-macOS.dmg",
-    "notes": "TunnelX v2.6.29 (2708) / Android & Apple v2.6.17 (2709): добавлена кнопка бесплатного продления на 24 часа, умная плашка авто-обхода белых списков, обновлён поповер уведомлений.",
-    "winSha256": "6ba4a745b1771ed4b6d8498edab6a7a18247386f3ba913682eee9b5de9578ec0",
-    "winSig": "MEQCIAeXKuiy/4gKqaKRj652E3qj973/junyOP1/l9fPS1tbAiBft3ScCrirL3tfEyNEl0vXIlVNTgiwmNqognYdj49qUQ==",
+    "notes": "TunnelX Windows v2.6.30 (2710): восстановлен авто-резерв XHTTP/TLS и бесшовное переключение при блокировке XTLS провайдером, улучшена сквозная проверка маршрутов и миграция ярлыков установщика.",
+    "winSha256": "4772c9ab491433d84a9175228ab8d8486cdc4d70215876c6e30eff9ae3bad269",
+    "winSig": "MEUCIED4v9a5Rsb1uNaLi2Oban4mDYxFymDs+CclwhYGE+TBAiEA+zFcpBBrgmsb8NAZoPy6NfnZaHC9Z5tPxg1FfCdCLDk=",
     "apkSha256": "34d9c87d952ce714bbd46ffedeefd81236393c5b0c3aefaddfb144bab1070980",
     "apkSig": "MEYCIQDmBnfzUZ2n8sMCJNUrCwtoAw7kiJCU6tYIxybtk6FP6gIhAMtXDYCxu3ifYJa3wrp5+ThAHiUUxMYYs+JSpUS+h0gm"
 }
