@@ -1,6 +1,6 @@
 {
-    "build":  2715,
-    "version":  "2.6.34",
+    "build":  2716,
+    "version":  "2.6.35",
     "apkBuild":  2714,
     "apkVersion":  "2.6.21",
     "iosBuild":  2716,
@@ -8,13 +8,13 @@
     "macBuild":  2716,
     "macVersion":  "2.6.22",
     "setupUrl":  "https://sub.scription.info/_tx_dl/TunnelX-Setup.exe",
-    "publishedAt":  "2026-12-23T12:13:13Z",
+    "publishedAt":  "2026-12-23T21:29:08Z",
     "downloadUrl":  "https://sub.scription.info/_tx_dl/TunnelX-Windows-Portable.exe",
     "apkUrl":  "https://sub.scription.info/_tx_dl/TunnelX.apk",
     "dmgUrl":  "https://sub.scription.info/_tx_dl/TunnelX-macOS.dmg",
-    "notes":  "TunnelX Win v2.6.34 (2715) / Android v2.6.21 (2714) / iOS \u0026 macOS v2.6.22 (2716): исправлена работа Telegram и медиа на Android, авто-защита TUN от сетевых фильтров Windows, защита от вылетов памяти на iOS при просмотре YouTube и исправление маршрутизации на iOS 16.",
-    "winSha256":  "2644d43e2b8b786c5dcb142eddd9c8a71837f99727ba00388abefd751e035ca0",
-    "winSig":  "MEUCIQDSIb1N7iL7sqD3pSyxFfo8GNslsF0B4IAxrUXW4RaoyQIgBinL94KDMAR0afrKCt/LdUHbGx1e4j4ZEBo0d8Rxx+I=",
+    "notes":  "TunnelX Windows v2.6.35 (2716): ротация Wintun-адаптера при реконнекте (исправлена ошибка 0xC0000035), увеличен таймаут старта Xray для Windows Defender, новые локальные порты 20808/20809 без конфликтов с другими VPN.",
+    "winSha256":  "86ed973aacff67d6aaacd2db4450ea52b303a48390ddad5dc7c955d16af2d993",
+    "winSig":  "MEQCIF6M1WWIVTtJWXZXWN7Pnh3aQm5Gm/iXS6k/7pFrOqJFAiAnpK+XTc4iflq4Heip1rsA4WrXvT4sArnhN39JNfj7Kw==",
     "apkSha256":  "d860450e5d751d6fa668770ae5c28be8f07cbbf3db74865787ffebbbba338aaa",
     "apkSig":  "MEUCIA2/ghx34RuAzBAag0oG6jeInm+dzAHEPvmwPCfjv/dGAiEA305XtNhaNK7fZ75lO1Sm8viA92hYI1jUOLWNRZAWAwo="
 }
