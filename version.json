@@ -1,20 +1,20 @@
 {
     "build": 2716,
     "version": "2.6.35",
-    "apkBuild": 2714,
-    "apkVersion": "2.6.21",
-    "iosBuild": 2717,
-    "iosVersion": "2.6.23",
+    "apkBuild": 2715,
+    "apkVersion": "2.6.22",
+    "iosBuild": 2716,
+    "iosVersion": "2.6.22",
     "macBuild": 2717,
     "macVersion": "2.6.23",
     "setupUrl": "https://sub.scription.info/_tx_dl/TunnelX-Setup.exe",
-    "publishedAt": "2026-12-24T21:18:00Z",
+    "publishedAt": "2026-12-25T18:03:00Z",
     "downloadUrl": "https://sub.scription.info/_tx_dl/TunnelX-Windows-Portable.exe",
     "apkUrl": "https://sub.scription.info/_tx_dl/TunnelX.apk",
     "dmgUrl": "https://sub.scription.info/_tx_dl/TunnelX-macOS.dmg",
-    "notes": "TunnelX iOS/macOS v2.6.23 (2717): устранены скачки памяти до 50 МБ на iOS (hev slice=0, оптимизация фоновых проверок и буферов, безопасный авто-рестарт ядра на 37 МБ), новые локальные порты 20808/20809; Windows v2.6.35 (2716): ротация Wintun-адаптера и порты 20808/20809.",
+    "notes": "TunnelX Android v2.6.22 (2715): перенос локального SOCKS-порта на 20808 с автоподбором свободного порта (исправлен конфликт 10808 с OneXray/Happ/INCY); Windows v2.6.35 (2716): ротация Wintun-адаптера и порты 20808/20809.",
     "winSha256": "86ed973aacff67d6aaacd2db4450ea52b303a48390ddad5dc7c955d16af2d993",
     "winSig": "MEQCIF6M1WWIVTtJWXZXWN7Pnh3aQm5Gm/iXS6k/7pFrOqJFAiAnpK+XTc4iflq4Heip1rsA4WrXvT4sArnhN39JNfj7Kw==",
-    "apkSha256": "d860450e5d751d6fa668770ae5c28be8f07cbbf3db74865787ffebbbba338aaa",
-    "apkSig": "MEUCIA2/ghx34RuAzBAag0oG6jeInm+dzAHEPvmwPCfjv/dGAiEA305XtNhaNK7fZ75lO1Sm8viA92hYI1jUOLWNRZAWAwo="
+    "apkSha256": "abd0fa2b6d2e8fd93879ec959f3c0f1f2d54f9233c251d1dec75c578ebdb7d5f",
+    "apkSig": "MEQCIFqQFWDhTlM+7Mer0RRfrhXQ/8/RRroCqKvcscX82RIfAiArb6UOzqQtJ0TqT38299QpFbW/pU0o7xaABodnT9evjw=="
 }
