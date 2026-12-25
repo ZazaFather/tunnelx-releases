@@ -1,0 +1,39 @@
+name: TestFlight Distribute & Expire Old Builds
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_number:
+        description: 'Build number to distribute (e.g. 2718)'
+        required: true
+      whats_new:
+        description: 'TestFlight Whats New text (optional)'
+        required: false
+        default: ''
+      expire_old_builds:
+        description: 'Expire older TestFlight builds (1 = yes, 0 = no)'
+        required: false
+        default: '1'
+
+jobs:
+  distribute:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout tunnelx-client source via Deploy Key
+        uses: actions/checkout@v4
+        with:
+          repository: ZazaFather/tunnelx-client
+          ref: main
+          ssh-key: ${{ secrets.CLIENT_DEPLOY_KEY }}
+
+      - name: Distribute Build to External TestFlight & Expire Old Builds
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY_P8: ${{ secrets.ASC_PRIVATE_KEY_P8 }}
+          APP_BUNDLE_ID: com.tunnelx.client
+          TF_BUILD_NUMBER: ${{ inputs.build_number }}
+          TF_WHATS_NEW: ${{ inputs.whats_new }}
+          TF_EXPIRE_OLD_BUILDS: ${{ inputs.expire_old_builds }}
+          TF_POLL_TIMEOUT_SEC: '120'
+        run: python3 ./apple/scripts/publish_testflight_external.py
